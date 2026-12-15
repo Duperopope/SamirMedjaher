@@ -1,0 +1,472 @@
+/**
+ * 🎨 ERIC ISOMETRIC ANIMATIONS
+ * CSS professionnel pour animations isométriques style Dofus/Wakfu
+ * Version: 1.0
+ */
+
+/* ============================================
+   CANVAS ISOMÉTRIQUE
+   ============================================ */
+
+.eric-isometric-canvas {
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+    image-rendering: pixelated;
+    max-width: 100%;
+    height: auto;
+    filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.3));
+    transition: transform 0.3s ease;
+}
+
+.eric-isometric-canvas:hover {
+    transform: scale(1.05);
+}
+
+/* ============================================
+   CONTENEUR ISOMÉTRIQUE
+   ============================================ */
+
+.isometric-character-container {
+    position: relative;
+    width: 300px;
+    height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at center, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+    border-radius: 50%;
+    overflow: visible;
+}
+
+/* Effet de sol isométrique */
+.isometric-floor {
+    position: absolute;
+    bottom: 20px;
+    width: 200px;
+    height: 100px;
+    background: linear-gradient(135deg, #e0e0e0 25%, transparent 25%),
+                linear-gradient(225deg, #e0e0e0 25%, transparent 25%),
+                linear-gradient(45deg, #f0f0f0 25%, transparent 25%),
+                linear-gradient(315deg, #f0f0f0 25%, transparent 25%);
+    background-size: 40px 40px;
+    background-position: 0 0, 20px 0, 20px -20px, 0px 20px;
+    opacity: 0.3;
+    transform: rotateX(60deg) rotateZ(45deg);
+    filter: blur(1px);
+    pointer-events: none;
+}
+
+/* ============================================
+   ANIMATIONS DE MOUVEMENT
+   ============================================ */
+
+/* Animation idle (respiration) */
+@keyframes idle-breathe {
+    0%, 100% {
+        transform: translateY(0) scale(1);
+    }
+    50% {
+        transform: translateY(-3px) scale(1.02);
+    }
+}
+
+.anim-idle {
+    animation: idle-breathe 2s ease-in-out infinite;
+}
+
+/* Animation de marche (bounce) */
+@keyframes walk-bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    25% {
+        transform: translateY(-8px);
+    }
+    75% {
+        transform: translateY(-4px);
+    }
+}
+
+.anim-walk {
+    animation: walk-bounce 0.6s ease-in-out infinite;
+}
+
+/* Animation de joie (saut) */
+@keyframes happy-jump {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    30% {
+        transform: translateY(-20px) rotate(-5deg);
+    }
+    50% {
+        transform: translateY(-25px) rotate(0deg);
+    }
+    70% {
+        transform: translateY(-15px) rotate(5deg);
+    }
+}
+
+.anim-happy {
+    animation: happy-jump 0.8s ease-out;
+}
+
+/* Animation de manger (hochement) */
+@keyframes eat-nod {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    25% {
+        transform: translateY(5px);
+    }
+    75% {
+        transform: translateY(3px);
+    }
+}
+
+.anim-eat {
+    animation: eat-nod 0.5s ease-in-out infinite;
+}
+
+/* Animation de sommeil (balancement doux) */
+@keyframes sleep-sway {
+    0%, 100% {
+        transform: translateY(-2px) rotate(-2deg);
+    }
+    50% {
+        transform: translateY(2px) rotate(2deg);
+    }
+}
+
+.anim-sleep {
+    animation: sleep-sway 3s ease-in-out infinite;
+}
+
+/* Animation de tristesse (affaissement) */
+@keyframes sad-droop {
+    0%, 100% {
+        transform: translateY(0) scale(1);
+    }
+    50% {
+        transform: translateY(5px) scale(0.98, 1.02);
+    }
+}
+
+.anim-sad {
+    animation: sad-droop 2s ease-in-out infinite;
+}
+
+/* ============================================
+   EFFETS DE PARTICULES
+   ============================================ */
+
+/* Particules scintillantes (joie) */
+@keyframes sparkle {
+    0% {
+        opacity: 0;
+        transform: translateY(0) scale(0);
+    }
+    50% {
+        opacity: 1;
+        transform: translateY(-20px) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-40px) scale(0.5);
+    }
+}
+
+.particle-sparkle {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: radial-gradient(circle, #FFD700 0%, transparent 70%);
+    border-radius: 50%;
+    animation: sparkle 1s ease-out infinite;
+    pointer-events: none;
+}
+
+/* Cœurs flottants (amour) */
+@keyframes float-heart {
+    0% {
+        opacity: 0;
+        transform: translateY(0) scale(0) rotate(0deg);
+    }
+    20% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-60px) scale(1.2) rotate(20deg);
+    }
+}
+
+.particle-heart {
+    position: absolute;
+    font-size: 20px;
+    animation: float-heart 2s ease-out infinite;
+    pointer-events: none;
+}
+
+/* Particules de nourriture */
+@keyframes food-crumbs {
+    0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(var(--tx), var(--ty)) scale(0.3);
+    }
+}
+
+.particle-food {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: #F39C12;
+    border-radius: 50%;
+    animation: food-crumbs 0.8s ease-out forwards;
+    pointer-events: none;
+}
+
+/* Z de sommeil */
+@keyframes sleep-z {
+    0% {
+        opacity: 0;
+        transform: translate(0, 0) scale(0.5);
+    }
+    20% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        transform: translate(20px, -40px) scale(1);
+    }
+}
+
+.particle-sleep-z {
+    position: absolute;
+    font-size: 24px;
+    font-weight: bold;
+    color: #87CEEB;
+    text-shadow: 2px 2px 0 #3D2817;
+    animation: sleep-z 2s ease-out infinite;
+    pointer-events: none;
+}
+
+/* Larmes */
+@keyframes tear-drop {
+    0% {
+        opacity: 0;
+        transform: translateY(0);
+    }
+    20% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0.5;
+        transform: translateY(50px);
+    }
+}
+
+.particle-tear {
+    position: absolute;
+    width: 8px;
+    height: 12px;
+    background: linear-gradient(180deg, #4A90E2 0%, #6BB6FF 100%);
+    border-radius: 50% 50% 50% 0;
+    animation: tear-drop 1.5s ease-in infinite;
+    pointer-events: none;
+}
+
+/* ============================================
+   EFFETS DE GLOW
+   ============================================ */
+
+/* Glow doré (joie/jeu) */
+@keyframes glow-pulse {
+    0%, 100% {
+        filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.6));
+    }
+    50% {
+        filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.9));
+    }
+}
+
+.effect-glow-happy {
+    animation: glow-pulse 1s ease-in-out infinite;
+}
+
+/* Glow vert (santé) */
+@keyframes glow-health {
+    0%, 100% {
+        filter: drop-shadow(0 0 10px rgba(46, 204, 113, 0.6));
+    }
+    50% {
+        filter: drop-shadow(0 0 20px rgba(46, 204, 113, 0.9));
+    }
+}
+
+.effect-glow-health {
+    animation: glow-health 1s ease-in-out infinite;
+}
+
+/* Glow rouge (danger/faim) */
+@keyframes glow-danger {
+    0%, 100% {
+        filter: drop-shadow(0 0 10px rgba(239, 68, 68, 0.6));
+    }
+    50% {
+        filter: drop-shadow(0 0 20px rgba(239, 68, 68, 0.9));
+    }
+}
+
+.effect-glow-danger {
+    animation: glow-danger 0.8s ease-in-out infinite;
+}
+
+/* ============================================
+   TRANSITIONS ENTRE ÉTATS
+   ============================================ */
+
+.state-transition {
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* Shake (alerte) */
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+.effect-shake {
+    animation: shake 0.3s ease-in-out;
+}
+
+/* Bounce (interaction) */
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+.effect-bounce {
+    animation: bounce 0.5s ease-out;
+}
+
+/* ============================================
+   EFFETS DE SURVOL
+   ============================================ */
+
+.isometric-character-container:hover .eric-isometric-canvas {
+    filter: drop-shadow(0 15px 40px rgba(0, 0, 0, 0.4))
+            brightness(1.1);
+}
+
+/* ============================================
+   OVERLAY D'INTERACTION
+   ============================================ */
+
+.interaction-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, rgba(255, 215, 0, 0.2) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+    border-radius: 50%;
+}
+
+.isometric-character-container:hover .interaction-overlay {
+    opacity: 1;
+}
+
+/* ============================================
+   INDICATEURS D'ÉTAT
+   ============================================ */
+
+.state-indicator {
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 5px 12px;
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    pointer-events: none;
+    z-index: 100;
+}
+
+.isometric-character-container:hover .state-indicator {
+    opacity: 1;
+    transform: translateX(-50%) translateY(-5px);
+}
+
+/* Couleurs selon l'état */
+.state-indicator.state-idle { background: #6c757d; }
+.state-indicator.state-walk { background: #0dcaf0; }
+.state-indicator.state-eat { background: #ffc107; }
+.state-indicator.state-play { background: #198754; }
+.state-indicator.state-sleep { background: #6f42c1; }
+.state-indicator.state-sad { background: #dc3545; }
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media (max-width: 768px) {
+    .isometric-character-container {
+        width: 250px;
+        height: 250px;
+    }
+    
+    .eric-isometric-canvas {
+        max-width: 220px;
+    }
+}
+
+@media (max-width: 480px) {
+    .isometric-character-container {
+        width: 200px;
+        height: 200px;
+    }
+    
+    .eric-isometric-canvas {
+        max-width: 180px;
+    }
+}
+
+/* ============================================
+   ACCESSIBILITY
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+    .eric-isometric-canvas,
+    .anim-idle,
+    .anim-walk,
+    .anim-happy,
+    .anim-eat,
+    .anim-sleep,
+    .anim-sad,
+    .particle-sparkle,
+    .particle-heart,
+    .particle-food,
+    .particle-sleep-z,
+    .particle-tear {
+        animation: none !important;
+    }
+}

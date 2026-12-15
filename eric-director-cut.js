@@ -1,7 +1,7 @@
 (() => {
     'use strict';
 
-    const enabled = window.ERIC_DIRECTOR_CUT !== false && (window.cvStorage || window.localStorage).getItem('ericDirectorCut') !== 'off';
+    const enabled = window.ERIC_DIRECTOR_CUT !== false && localStorage.getItem('ericDirectorCut') !== 'off';
     if (!enabled) return;
     window.ERIC_DIRECTOR_CUT = true;
 
@@ -172,7 +172,7 @@
     function defaultState() {
         return {
             version: STATE_VERSION,
-            storyStep: Number((window.cvStorage || window.localStorage).getItem(STORY_KEY) || 0),
+            storyStep: Number(localStorage.getItem(STORY_KEY) || 0),
             purchases: [],
             coins: 100,
             spent: 0,
@@ -186,7 +186,7 @@
     function loadState() {
         const fallback = defaultState();
         try {
-            const parsed = JSON.parse((window.cvStorage || window.localStorage).getItem(STORAGE_KEY) || 'null');
+            const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
             if (!parsed || parsed.version !== STATE_VERSION) return fallback;
             return {
                 ...fallback,
@@ -203,8 +203,8 @@
     let state = loadState();
 
     function saveState() {
-        state.storyStep = Number((window.cvStorage || window.localStorage).getItem(STORY_KEY) || state.storyStep || 0);
-        (window.cvStorage || window.localStorage).setItem(STORAGE_KEY, JSON.stringify(state));
+        state.storyStep = Number(localStorage.getItem(STORY_KEY) || state.storyStep || 0);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     }
 
     function currentCoins() {
@@ -225,7 +225,7 @@
     }
 
     function storyStep() {
-        return Number((window.cvStorage || window.localStorage).getItem(STORY_KEY) || state.storyStep || 0);
+        return Number(localStorage.getItem(STORY_KEY) || state.storyStep || 0);
     }
 
     function chapterNumber() {
@@ -567,7 +567,7 @@
         `;
 
         container.querySelector('[data-director-replay]')?.addEventListener('click', () => {
-            (window.cvStorage || window.localStorage).setItem(STORY_KEY, '0');
+            localStorage.setItem(STORY_KEY, '0');
             state.storyStep = 0;
             state.finished = false;
             saveState();
@@ -582,11 +582,11 @@
         container.querySelector('[data-director-reset]')?.addEventListener('click', () => {
             const confirmed = window.confirm('Effacer l’histoire, les objets et les souvenirs d’Éric sur ce navigateur ?');
             if (!confirmed) return;
-            (window.cvStorage || window.localStorage).removeItem(STORAGE_KEY);
-            (window.cvStorage || window.localStorage).removeItem(RUNTIME_KEY);
-            (window.cvStorage || window.localStorage).removeItem(STORY_KEY);
+            localStorage.removeItem(STORAGE_KEY);
+            localStorage.removeItem(RUNTIME_KEY);
+            localStorage.removeItem(STORY_KEY);
             state = defaultState();
-            (window.cvStorage || window.localStorage).setItem(STORY_KEY, '0');
+            localStorage.setItem(STORY_KEY, '0');
             saveState();
             window.location.reload();
         });
@@ -780,15 +780,6 @@
         Proto.setStatus = function(message) {
             const status = document.getElementById('ericStatusText');
             if (status) status.textContent = message;
-
-            const shell = status?.closest('.eric-status');
-            if (shell && document.body.classList.contains('eric-visual-mobile')) {
-                clearTimeout(this._mobileStatusTimer);
-                shell.classList.add('is-toast-visible');
-                this._mobileStatusTimer = setTimeout(() => {
-                    shell.classList.remove('is-toast-visible');
-                }, 2800);
-            }
         };
 
         // Director Cut runtime is isolated from the old Tamagotchi save.
@@ -803,7 +794,7 @@
 
         Proto.loadGameState = function() {
             try {
-                const saved = JSON.parse((window.cvStorage || window.localStorage).getItem(RUNTIME_KEY) || 'null');
+                const saved = JSON.parse(localStorage.getItem(RUNTIME_KEY) || 'null');
                 if (!saved) {
                     this.coins = currentCoins();
                     this.level = chapterNumber();
@@ -833,7 +824,7 @@
         };
 
         Proto.saveGameState = function() {
-            (window.cvStorage || window.localStorage).setItem(RUNTIME_KEY, JSON.stringify({
+            localStorage.setItem(RUNTIME_KEY, JSON.stringify({
                 version: STATE_VERSION,
                 stats: this.stats,
                 currentRoom: this.currentRoom,
@@ -1004,7 +995,7 @@
 
             const finalStep = STORY.length - 1;
             if (this.step < finalStep) this.step += 1;
-            (window.cvStorage || window.localStorage).setItem(STORY_KEY, String(this.step));
+            localStorage.setItem(STORY_KEY, String(this.step));
             state.storyStep = this.step;
             if (this.step > 0 && !state.rewardedSteps.includes(this.step)) {
                 state.rewardedSteps.push(this.step);
@@ -1211,51 +1202,10 @@
         if (id === 'constellations') openConstellations(onComplete);
     }
 
-    function syncVisualViewport() {
-        const viewport = window.visualViewport;
-        const width = Math.max(1, Math.round(viewport?.width || document.documentElement.clientWidth || window.innerWidth));
-        const height = Math.max(1, Math.round(viewport?.height || window.innerHeight));
-        const mobile = width <= 820 || (height <= 620 && width <= 1100);
-        const portrait = height >= width;
-
-        document.documentElement.style.setProperty('--eric-visual-width', width + 'px');
-        document.documentElement.style.setProperty('--eric-visual-height', height + 'px');
-        document.documentElement.style.setProperty('--eric-visual-left', Math.round(viewport?.offsetLeft || 0) + 'px');
-        document.documentElement.style.setProperty('--eric-visual-top', Math.round(viewport?.offsetTop || 0) + 'px');
-
-        document.body.classList.toggle('eric-visual-mobile', mobile);
-        document.body.classList.toggle('eric-visual-portrait', mobile && portrait);
-        document.body.classList.toggle('eric-visual-landscape', mobile && !portrait);
-        document.documentElement.classList.toggle('eric-visual-mobile', mobile);
-        document.documentElement.classList.toggle('eric-visual-portrait', mobile && portrait);
-        document.documentElement.classList.toggle('eric-visual-landscape', mobile && !portrait);
-
-        const dashboard = document.getElementById('gamingDashboard');
-        if (dashboard) {
-            dashboard.style.setProperty('--eric-dashboard-width', width + 'px');
-            dashboard.style.setProperty('--eric-dashboard-height', height + 'px');
-        }
-
-        // Apply the camera after the mobile class has changed the layout. On Samsung
-        // Internet the visual viewport can update one frame before the CSS box tree.
-        requestAnimationFrame(() => {
-            window.ericGame?.applyDirectorCamera?.(window.ericGame.currentRoom);
-        });
-    }
-
     function install() {
         applyChrome();
         patchEricGame();
         patchAdventure();
-        syncVisualViewport();
-
-        if (!window.__ericVisualViewportHooked) {
-            const sync = () => requestAnimationFrame(syncVisualViewport);
-            window.addEventListener('resize', sync, { passive: true });
-            window.visualViewport?.addEventListener('resize', sync, { passive: true });
-            window.visualViewport?.addEventListener('scroll', sync, { passive: true });
-            window.__ericVisualViewportHooked = true;
-        }
 
         if (!window.__ericDirectorRenderHooked && typeof window.renderTabContent === 'function') {
             const legacyRenderTabContent = window.renderTabContent;
