@@ -22,7 +22,7 @@ PHONE_RE = re.compile(
 DIRECT_URI_RE = re.compile(
     r"(?:mailto:|tel:|sms:|https?://(?:www\.)?(?:wa\.me|(?:api\.|web\.)?whatsapp\.com)/)", re.I
 )
-TEXT_SUFFIXES = {".html", ".js", ".css", ".json", ".xml", ".txt"}
+TEXT_SUFFIXES = {".html", ".js", ".css", ".json", ".xml", ".txt", ".svg", ".mjs", ".webmanifest"}
 
 
 def decoded(value: str) -> str:
@@ -79,28 +79,47 @@ def redact_pdf(path: Path) -> bool:
     return changed
 
 
+def audit_files(root: Path, suffixes: set[str]):
+    # Also inspect nested assets even before they enter the release manifest.
+    # Do not follow symbolic links or walk development dependencies.
+    paths = set(root.iterdir())
+    assets = root / "assets"
+    if assets.is_dir() and not assets.is_symlink():
+        paths.update(assets.rglob("*"))
+    manifest = root / "scripts" / "public-files.txt"
+    if manifest.is_file():
+        paths.update(root / name for name in manifest.read_text(encoding="utf-8").splitlines())
+    for path in sorted(paths):
+        if path.suffix.lower() not in suffixes:
+            continue
+        if not path.is_relative_to(root) or path.resolve() != path:
+            raise ValueError(f"Untrusted path: {path.name}")
+        if path.is_file():
+            yield path
+
+
 def audit_text_files(root: Path = ROOT) -> list[str]:
     findings = []
-    for path in sorted(root.iterdir()):
-        if path.is_file() and path.suffix.lower() in TEXT_SUFFIXES:
-            for label in contact_labels(path.read_text(encoding="utf-8", errors="ignore")):
-                findings.append(f"{path.name}: {label}")
+    for path in audit_files(root, TEXT_SUFFIXES):
+        for label in contact_labels(path.read_text(encoding="utf-8")):
+            findings.append(f"{path.relative_to(root)}: {label}")
     return findings
 
 
 def audit_pdfs(root: Path = ROOT) -> list[str]:
     findings = []
-    for path in sorted(root.glob("*.pdf")):
+    for path in audit_files(root, {".pdf"}):
+        name = path.relative_to(root)
         with fitz.open(path) as doc:
             for key, value in doc.metadata.items():
                 if value and contact_labels(value):
-                    findings.append(f"{path.name}: contact in metadata {key}")
+                    findings.append(f"{name}: contact in metadata {key}")
             for i, page in enumerate(doc):
                 for label in contact_labels(page.get_text("text")):
-                    findings.append(f"{path.name} page {i+1}: {label}")
+                    findings.append(f"{name} page {i+1}: {label}")
                 for link in page.get_links():
                     if contact_labels(str(link.get("uri") or "")):
-                        findings.append(f"{path.name} page {i+1}: direct contact link")
+                        findings.append(f"{name} page {i+1}: direct contact link")
     return findings
 
 

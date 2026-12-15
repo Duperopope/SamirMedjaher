@@ -57,6 +57,28 @@ class PublicContactsTest(unittest.TestCase):
             self.assertFalse(privacy.redact_pdf(path))
             self.assertEqual(before, path.read_bytes())
 
+    def test_nested_assets_and_manifest_entries(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory).resolve()
+            (root / "scripts").mkdir()
+            (root / "documents").mkdir()
+            (root / "assets/icons").mkdir(parents=True)
+            (root / "scripts/public-files.txt").write_text("documents/test.PDF\n")
+            (root / "assets/icons/profile.svg").write_text('<svg><a href="mailto%3Atest%40example.org"/></svg>')
+            with fitz.open() as doc:
+                doc.new_page().insert_text((50, 50), "+33 6 12 34 56 78")
+                doc.save(root / "documents/test.PDF")
+            self.assertTrue(any("assets/icons/profile.svg" in f for f in privacy.audit_text_files(root)))
+            self.assertTrue(any("documents/test.PDF" in f for f in privacy.audit_pdfs(root)))
+
+    def test_manifest_cannot_read_outside_root(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory).resolve()
+            (root / "scripts").mkdir()
+            (root / "scripts/public-files.txt").write_text("../outside.txt\n")
+            with self.assertRaises(ValueError):
+                privacy.audit_text_files(root)
+
     def test_check_does_not_change_pdfs(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

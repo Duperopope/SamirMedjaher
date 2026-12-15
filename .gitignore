@@ -1,3 +1,19 @@
 __pycache__/
 node_modules/
 _site/
+
+# Local data and new documents require an explicit review before sharing.
+.env
+.env.*
+*.pem
+*.key
+*.bundle
+*.docx
+*.odt
+*.pdf
+*.PDF
+!/CV-Samir-Medjaher-FR.pdf
+!/CV-Samir-Medjaher-EN.pdf
+!/CV-Samir-Medjaher-Support-IT-2026-corrige.pdf
+!/CV-Samir-Medjaher-Transport-2026-corrige.pdf
+!/CV-Samir-Medjaher-Transport-FR.pdf

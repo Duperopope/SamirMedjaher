@@ -10,7 +10,7 @@ Les accueils `index.html` et `en.html` et les galeries `projets.html` et `projec
 
 ## Préparer une publication
 
-Ajouter chaque nouveau fichier destiné au site à `scripts/public-files.txt`. Ne jamais ajouter au dépôt des coordonnées personnelles, secrets, documents individuels de candidature, notes ou exports de travail. Le contrôle automatique ne remplace pas la relecture du contenu et des images avant envoi.
+Ajouter chaque nouveau fichier destiné au site à `scripts/public-files.txt`. Ne jamais ajouter au dépôt des coordonnées personnelles, secrets, documents individuels de candidature, notes ou exports de travail. Avant toute mise en ligne, contrôler aussi le contenu du commit avec `git diff --cached`. Le site et le dépôt sont publics. La vérification des coordonnées couvre les fichiers texte et PDF à la racine, dans `assets/` et dans la liste de publication. Les nouveaux PDF sont ignorés par défaut. Le contrôle automatique ne remplace pas la relecture du contenu et des images avant envoi.
 
 Dans une copie propre, avec Python 3.12 et Node 22, lancer les commandes suivantes. Le dossier de sortie `_site` doit être absent pour garantir une préparation sans anciens fichiers.
 
