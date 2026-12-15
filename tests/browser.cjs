@@ -112,6 +112,18 @@ async function home(page, lang) {
       }
       await run(`contact layout ${width}px`, { viewport: { width, height: 900 } }, async page => { await visit(page, 'contact.html'); await layout(page); });
     }
+    for (const file of ['applications.html','apps.html']) for (const width of [320,1440]) {
+      await run('app discovery ' + file + ' ' + width, { viewport:{width,height:900}, javaScriptEnabled:false }, async page => {
+        await visit(page,file);
+        assert.equal(await page.locator('.app-item').count(),3);
+        for (const [id,url] of [['caproute','https://duperopope.github.io/caproute/'],['lignepilote','https://duperopope.github.io/caproute/tcl/'],['colispret','https://duperopope.github.io/colispret/']]) {
+          assert.equal(await page.locator('#'+id+' .app-actions .button').getAttribute('href'),url);
+        }
+        await page.locator('.apps-heading>a').click();
+        assert.equal(new URL(page.url()).hash,'#install');
+        await layout(page);
+      });
+    }
     for (const lang of ['fr','en']) {
       const file = lang === 'fr' ? 'projets.html' : 'projects.html';
       await run('portfolio keyboard ' + lang, { viewport:{width:320,height:810} }, async (page, test) => {
@@ -149,7 +161,7 @@ async function home(page, lang) {
       });
     }
     if (!process.env.ENGINE || process.env.ENGINE === 'chromium') {
-      for (const file of ['index.html','en.html','contact.html','contact.html?lang=en','projets.html','projects.html','privacy.html','privacy-en.html','support-it.html','transport.html','cv-print.html','interactif.html']) {
+      for (const file of ['index.html','en.html','contact.html','contact.html?lang=en','projets.html','projects.html','privacy.html','privacy-en.html','applications.html','apps.html','support-it.html','transport.html','cv-print.html','interactif.html']) {
         await run('automated accessibility ' + file, {}, async page => {
           await visit(page,file);
           await page.evaluate(() => document.fonts.ready);

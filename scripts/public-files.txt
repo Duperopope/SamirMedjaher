@@ -77,3 +77,11 @@ support-it.html
 transport.html
 unified-notifications.css
 unified-notifications.js
+applications.html
+apps.html
+apps.css
+assets/caproute.svg
+assets/lignepilote.svg
+assets/apps-share.png
+assets/colispret.svg
+assets/apps-share-en.png
