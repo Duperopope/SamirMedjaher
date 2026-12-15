@@ -85,3 +85,6 @@ assets/lignepilote.svg
 assets/apps-share.png
 assets/colispret.svg
 assets/apps-share-en.png
+assets/fimo-icon.svg
+assets/artisans-icon.svg
+assets/frame-icon.svg

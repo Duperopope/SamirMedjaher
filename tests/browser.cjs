@@ -115,7 +115,7 @@ async function home(page, lang) {
     for (const file of ['applications.html','apps.html']) for (const width of [320,1440]) {
       await run('app discovery ' + file + ' ' + width, { viewport:{width,height:900}, javaScriptEnabled:false }, async page => {
         await visit(page,file);
-        assert.equal(await page.locator('.app-item').count(),3);
+        assert.equal(await page.locator('.app-item').count(),6);
         for (const [id,url] of [['caproute','https://duperopope.github.io/caproute/'],['lignepilote','https://duperopope.github.io/caproute/tcl/'],['colispret','https://duperopope.github.io/colispret/']]) {
           assert.equal(await page.locator('#'+id+' .app-actions .button').getAttribute('href'),url);
         }
