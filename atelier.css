@@ -1,0 +1,17 @@
+@font-face{font-family:Manrope;src:url('assets/fonts/manrope.woff2') format('woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:Newsreader;src:url('assets/fonts/newsreader.woff2') format('woff2');font-style:italic;font-weight:200 800;font-display:swap}
+:root{--dark:#0b2427;--dark-light:#133438;--dark-medium:#355053;--text-primary:#f9f8f3;--text-secondary:#c2d3cf;--text-muted:#b2c7c1}
+body{background:#0b2427;color:#f9f8f3}
+body *:not(i){font-family:Manrope,system-ui,sans-serif}
+.atelier-intro{max-width:1100px;margin:36px auto 8px;padding:0 32px;position:relative;z-index:1}
+.atelier-intro h2{font-family:Newsreader,Georgia,serif;font-style:italic;font-size:clamp(2.4rem,5vw,4rem);font-weight:450;line-height:1.15;color:#a6e9cb}
+.atelier-intro p{max-width:56ch;margin-top:12px;color:#c2d3cf;line-height:1.7}
+.glass-card,.glass-subtle{background:#133438;border-color:#355053;box-shadow:none}
+.glass-card:hover{background:#193e41;border-color:#78cfb1}
+.return-cv,.guide-toggle,.lang-switch{background:#133438;color:#f9f8f3;border-color:#72908c}
+.return-cv:focus-visible,a:focus-visible,button:focus-visible,[role=button]:focus-visible{outline:3px solid #e8c28e;outline-offset:4px}
+.download-btn,.game-button,.cecrl-badge{color:#0b2427;background:#a6e9cb}
+.section-title{letter-spacing:-.02em;color:#a6e9cb}
+.text-gray-400,.text-gray-500,.text-gray-300{color:#c2d3cf}
+.lang-switch .lang-btn{font-size:.8rem;min-height:44px;min-width:44px}
+@media(max-width:700px){.atelier-intro{padding:0 20px;margin-top:28px}.main-grid{padding:20px}.lang-switch .lang-btn{font-size:.75rem}.lang-switch .lang-flag{display:none}}

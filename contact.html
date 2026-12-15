@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,follow">
+  <meta name="referrer" content="no-referrer">
+  <title>Contact professionnel | Samir Medjaher</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="portfolio.css?v=3">
+  <link rel="stylesheet" href="profiles.css?v=3">
+</head>
+<body id="top">
+<a class="skip" href="#profil">Aller au contenu</a>
+<header class="dark">
+  <div class="wrap masthead">
+    <a class="brand" href="index.html" aria-label="SM. · Samir Medjaher · Accueil">SM<span>.</span></a>
+    <nav aria-label="Navigation principale">
+      <a href="projets.html">Projets</a>
+      <a href="index.html#parcours">Parcours</a>
+      <a href="index.html#competences">Compétences</a>
+      <a href="interactif.html">Atelier <svg aria-hidden="true" class="icon" width="20" height="20" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </nav>
+    <div class="actions">
+      <div class="locale"><a href="contact.html" lang="fr" hreflang="fr" aria-label="FR · Français" aria-current="page">FR</a><span>/</span><a href="contact.html?lang=en" lang="en" hreflang="en" aria-label="EN · English">EN</a></div>
+      <a class="button outline" href="#contact-form">Me contacter <svg aria-hidden="true" class="icon" width="20" height="20" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </div>
+  </div>
+</header>
+<main id="profil" class="wrap inquiry">
+  <section>
+    <div class="label">Samir Medjaher</div>
+    <h1>Parlons de <em>votre projet.</em></h1>
+    <p id="lead">Un poste à pourvoir, une mission ou une question sur mon travail ? Décrivez votre besoin, le lieu et les dates envisagées.</p>
+    <p class="small"><span id="notice">J’utilise vos coordonnées uniquement pour traiter votre demande et vous répondre.</span> <a href="privacy.html" id="privacy">Confidentialité</a></p>
+  </section>
+  <noscript>Activez JavaScript pour envoyer le formulaire. Vous pouvez aussi consulter <a href="https://github.com/Duperopope">mon profil GitHub</a>.</noscript>
+  <form id="contact-form" method="post" hidden>
+    <div><label for="kind">Vous êtes</label>
+      <select id="kind" name="kind" required>
+        <option value="recruiter">Recruteur ou employeur</option>
+        <option value="client">Client</option>
+        <option value="partner">Partenaire</option>
+        <option value="other">Autre contact professionnel</option>
+      </select>
+    </div>
+    <div><label for="display_name">Nom</label>
+      <input id="display_name" name="display_name" autocomplete="name" minlength="2" maxlength="120" required>
+    </div>
+    <div><label for="email">Adresse e-mail</label>
+      <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
+    </div>
+    <div><label for="company">Entreprise ou organisation (facultatif)</label>
+      <input id="company" name="company" autocomplete="organization" maxlength="160">
+    </div>
+    <div><label for="message">Votre message (10 caractères minimum)</label>
+      <textarea id="message" name="message" minlength="10" maxlength="4000" required></textarea>
+    </div>
+    <div class="hp" aria-hidden="true"><label for="website">Site web</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+    <button class="button" type="submit">Envoyer le message</button>
+    <div id="form-status" class="status" role="status" aria-live="polite"></div>
+  </form>
+</main>
+<script>
+'use strict';
+const endpoint = 'https://rvhrabwwxpvhupctecfg.supabase.co/functions/v1/career-intake';
+const form = document.getElementById('contact-form');
+const feedback = document.getElementById('form-status');
+const button = form.querySelector('button');
+const loadedAt = Date.now();
+const en = new URLSearchParams(location.search).get('lang') === 'en';
+if (en) {
+  document.documentElement.lang = 'en';
+  document.title = 'Contact | Samir Medjaher';
+  document.querySelectorAll('header a[href="index.html"]').forEach(a => a.href = 'en.html');
+  const nav = document.querySelector('nav');
+  nav.setAttribute('aria-label','Main navigation');
+  const menu = [['projects.html','Projects'],['en.html#parcours','Experience'],['en.html#competences','Skills'],['interactif.html?lang=en','Studio']];
+  nav.querySelectorAll('a').forEach((a,i) => { a.href = menu[i][0]; a.textContent = menu[i][1]; });
+  document.querySelector('.locale [lang="fr"]').removeAttribute('aria-current');
+  document.querySelector('.locale [lang="en"]').setAttribute('aria-current','page');
+  document.querySelector('.skip').textContent = 'Skip to content';
+  document.querySelector('.actions .button').textContent = 'Contact me';
+  document.querySelector('.actions .button').href = '#contact-form';
+  document.getElementById('privacy').href = 'privacy-en.html';
+  document.querySelector('h1').innerHTML = 'Let’s talk about <em>your project.</em>';
+  document.getElementById('lead').textContent = 'Recruiting, planning a project or curious about my work? Tell me what you need, where and when.';
+  document.getElementById('notice').textContent = 'I only use your contact details to respond to your enquiry.';
+  document.getElementById('privacy').textContent = 'Privacy';
+  const labels = ['You are', 'Name', 'Email address', 'Company or organisation (optional)', 'Message (at least 10 characters)', 'Website'];
+  form.querySelectorAll('label').forEach((label, i) => label.textContent = labels[i]);
+  const kinds = ['Recruiter or employer', 'Client', 'Partner', 'Other professional contact'];
+  form.querySelectorAll('option').forEach((option, i) => option.textContent = kinds[i]);
+  button.textContent = 'Send message';
+}
+form.addEventListener('submit', async event => {
+  event.preventDefault();
+  if (button.disabled) return;
+  const values = Object.fromEntries(new FormData(form));
+  feedback.className = 'status err';
+  if (values.display_name.trim().length < 2 || values.message.trim().length < 10 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim())) {
+    feedback.textContent = en ? 'Check your name, email and message length.' : 'Vérifiez votre nom, votre adresse e-mail et la longueur du message.';
+    return;
+  }
+  button.disabled = true;
+  feedback.className = 'status';
+  feedback.textContent = en ? 'Sending…' : 'Envoi en cours…';
+  // Leave time for the server’s anti-spam check, including fast autofill.
+  const remaining = 1800 - (Date.now() - loadedAt);
+  if (remaining > 0) await new Promise(resolve => setTimeout(resolve, remaining));
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 15000);
+  try {
+    const response = await fetch(endpoint, {
+      method:'POST', headers:{'Content-Type':'application/json'}, signal:controller.signal,
+      body: JSON.stringify({...values, loaded_at:loadedAt, source_url:location.origin + location.pathname, page:'public-contact'})
+    });
+    const body = await response.json().catch(() => null);
+    if (response.status === 429) {
+      feedback.className = 'status err';
+      feedback.textContent = en ? 'Message limit reached. Try again later.' : 'Limite de messages atteinte. Réessayez plus tard.';
+      return;
+    }
+    // A 202 may be returned by the spam filter without storing the message.
+    if (![200, 201].includes(response.status) || body?.ok !== true) throw new Error('Unconfirmed');
+    if (JSON.stringify(values) === JSON.stringify(Object.fromEntries(new FormData(form)))) form.reset();
+    feedback.className = 'status ok';
+    feedback.textContent = en ? 'Thank you. Your message has been received.' : 'Merci, votre message a bien été reçu.';
+  } catch {
+    feedback.className = 'status err';
+    feedback.textContent = en ? 'Delivery could not be confirmed. Your text is still here. Please try again.' : 'Envoi non confirmé. Votre texte est conservé dans ce formulaire. Vous pouvez réessayer.';
+  } finally {
+    clearTimeout(timeout);
+    button.disabled = false;
+  }
+});
+form.hidden = false;
+</script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><title>CV | Samir Medjaher</title><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<style>
+:root{color-scheme:light;--ink:#0b2427;--teal:#146755;--muted:#485c5d;--line:#ccd5d0}*{box-sizing:border-box}body{margin:0;background:#f9f8f3;color:var(--ink);font:10pt/1.5 Arial,Helvetica,sans-serif}a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}a:focus-visible,button:focus-visible{outline:3px solid #197b78;outline-offset:3px}.toolbar{max-width:210mm;margin:20px auto;display:flex;flex-wrap:wrap;gap:12px;padding:0 12px;align-items:center}.toolbar a,.toolbar button{font:inherit;border:1px solid var(--line);border-radius:6px;padding:9px 13px;background:white;color:var(--teal);cursor:pointer}.sheet{width:210mm;min-height:297mm;margin:0 auto 30px;padding:14mm 15mm 11mm;background:#fff;box-shadow:0 8px 40px #152b3c15;display:flex;flex-direction:column}.header{display:grid;grid-template-columns:1fr 27mm;gap:10mm;align-items:center;padding-bottom:6mm;border-bottom:1.5px solid var(--teal)}.eyebrow{font-size:8pt;text-transform:uppercase;letter-spacing:2px;color:var(--teal);font-weight:bold;margin:0 0 2mm}h1{font-size:30pt;line-height:1.1;letter-spacing:-.7px;margin:0 0 3mm;font-weight:700}.role{font-size:12pt;font-weight:bold;color:var(--teal);margin:0 0 3mm}.location{font-size:9pt;color:var(--muted);margin:0}.portrait{width:27mm;height:30mm;object-fit:cover;object-position:center 25%;border-radius:3mm}.profile{font-size:10pt;line-height:1.6;margin:5mm 0 5mm;max-width:175mm}.cols{display:grid;grid-template-columns:1.65fr 1fr;gap:9mm}.sidebar{border-left:1px solid var(--line);padding-left:7mm}section{margin-bottom:4.5mm}h2{font-size:9pt;text-transform:uppercase;letter-spacing:1.5px;color:var(--teal);border-bottom:1px solid var(--line);padding-bottom:2mm;margin:0 0 4mm}h3{font-size:10pt;line-height:1.4;margin:0;font-weight:bold}.item{margin-bottom:3mm;break-inside:avoid}.date,.sub{color:var(--teal);font-size:8.7pt}.sub{margin-top:1mm}.date{font-weight:bold;white-space:nowrap}.desc,.skillgroup p{margin:1.5mm 0 0;color:#485c5d;font-size:9.1pt;line-height:1.5}.skillgroup{margin:0 0 4mm}.skillgroup h3{font-size:9.2pt}.item-head{display:flex;gap:8px;align-items:baseline;justify-content:space-between}.languages p{margin:2mm 0;font-size:9pt}.footer{margin-top:auto;border-top:1px solid var(--line);padding-top:4mm;font-size:8pt;display:grid;gap:2mm}.footer a{overflow-wrap:anywhere}.footer .bottom{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:7.5pt}.project{margin-bottom:3mm}.project h3{font-size:9.3pt}.project p{margin:1mm 0;color:#485c5d;font-size:8.9pt}.print-only{display:none}
+@page{size:A4;margin:0}@media print{body{background:white;-webkit-print-color-adjust:exact;print-color-adjust:exact}.toolbar{display:none}.sheet{margin:0;box-shadow:none;width:210mm;height:297mm;min-height:0}.print-only{display:block}}
+@media screen and (max-width:800px){.sheet{width:calc(100% - 24px);min-height:0;padding:24px;margin:12px}.header{gap:15px;grid-template-columns:1fr 75px}.portrait{width:75px;height:85px}h1{font-size:30px}.role{font-size:15px}.profile{font-size:15px}.cols{grid-template-columns:1fr;gap:10px}.sidebar{border:0;padding:0}body{font-size:15px}h2{font-size:13px}h3,.skillgroup h3,.project h3{font-size:15px}.desc,.skillgroup p,.project p,.languages p{font-size:14px}.date,.sub{font-size:13px}.footer{margin-top:12px;font-size:12px}.footer .bottom{font-size:11px;flex-wrap:wrap}}
+</style></head><body><nav class="toolbar" aria-label="Navigation du CV"><a href="index.html">Retour au site</a><a href="CV-Samir-Medjaher-FR.pdf" id="pdf-link">Télécharger le PDF</a><button type="button" onclick="window.print()" id="print-button">Imprimer</button></nav><main class="sheet" id="sheet"></main><noscript><style>.sheet:empty,#print-button{display:none}</style><p class="toolbar">Consultez le <a href="CV-Samir-Medjaher-FR.pdf">CV français en PDF</a> ou le <a href="CV-Samir-Medjaher-EN.pdf">CV anglais en PDF</a>. <a href="CV-Samir-Medjaher-Support-IT-2026-corrige.pdf">CV support informatique</a> <a href="CV-Samir-Medjaher-Transport-2026-corrige.pdf">CV transport</a></p></noscript><script>
+const DATA = {
+  fr: {
+    name: "Samir Medjaher",
+    role: "Technicien IT & développeur",
+    contact: ["Contact : duperopope.github.io/SamirMedjaher/contact.html", "Métropole de Lyon", "github.com/Duperopope"],
+    profilTitle: "Profil Professionnel",
+    profil: "Titulaire du permis D, de la FIMO voyageurs et du titre professionnel de conducteur de transport en commun sur route. Je recherche un poste durable dans la région lyonnaise. Mon expérience en supervision réseau et mes projets numériques démontrent vigilance, autonomie et respect des procédures.",
+    skillsTitle: "Compétences Techniques",
+    skills: [
+      {h: "Développement", v: "Python, JavaScript, C#, HTML/CSS, React.js, Node.js, Git/GitHub, VS Code, APIs REST"},
+      {h: "Systèmes & Réseau", v: "Linux, Windows, Réseau (VLAN/LAN/WAN), Montage & dépannage PC, Troubleshooting, VM, Docker"},
+      {h: "Game Dev & 3D", v: "Unity, Unreal Engine, Blender, PCG, Level Design, Blueprint, Motion Matching"},
+      {h: "Outils", v: "Cursor IDE, Automatisation, Optimisation, Documentation technique"}
+    ],
+    langTitle: "Langues",
+    langs: [{n: "Français", l: "Courant"}, {n: "Anglais", l: "Intermédiaire"}],
+    intlTitle: "Expérience Internationale",
+    intl: [
+      {t: "Pays de Galles", p: "2019-2022", d: "Immersion culturelle, anglais professionnel, adaptabilité."},
+      {t: "Kyoto, Japon", p: "2015", d: "Découverte de la culture technologique japonaise."}
+    ],
+    expTitle: "Expérience Professionnelle",
+    exp: [
+      {title: "Créateur d’outils numériques / missions client", date: "2025-2026", sub: "Projets personnels et missions client", desc: "Création de sites et d’outils métier, dont FIMO Check et Construction Comores."},
+      {title: "Technicien Supervision Réseau", date: "2024", sub: "Rhône Telecom", desc: "Supervision d'infrastructures réseau SFR, coordination d'équipes terrain, résolution d'incidents niveau 1-2."},
+      {title: "Consultant Wi-Fi & Support Réseau", date: "2023", sub: "Collège au Carré, Villeurbanne", desc: "Diagnostic réseau Wi-Fi, configuration matériel, documentation technique, formation utilisateurs."},
+      {title: "Co-gérant Commercial", date: "2021-2022", sub: "La Poire Verte", desc: "Gestion commerciale marchés/salons, sourcing international, coordination logistique, relation client."}
+    ],
+    eduTitle: "Formation",
+    edu: [
+      {title: "Titre professionnel de conducteur de transport en commun sur route", date: "Nov 2025 - Mar 2026", sub: "Ministère du Travail", desc: "Certification nationale niveau 3 (311u). Rigueur, gestion du stress et responsabilité en environnement opérationnel."},
+      {title: "Parcours Bachelor Cybersécurité", date: "2023", sub: "CSB School, Lyon", desc: "Enseignements suivis en sécurité des systèmes et réseaux et développement sécurisé."},
+      {title: "Formation Autodidacte", date: "2023-2025", sub: "Développement personnel", desc: "Python, JavaScript, Unity, Unreal Engine, Linux - Projets GitHub, veille active."},
+      {title: "DCG - Comptabilité Gestion", date: "2012", sub: "Académie de Lyon", desc: "Diplôme de Comptabilité et Gestion - base solide en gestion administrative."}
+    ],
+    projTitle: "Réalisations récentes",
+    proj: [
+      {h: "FIMO Check", d: "Outil web d’aide à l’analyse des temps de conduite et de repos.", tags: "Transport • RSE/RSN • Web"},
+      {h: "Construction Comores", d: "Site vitrine client livré, mis en ligne et optimisé pour le référencement.", tags: "Client • Web • SEO"},
+      {h: "ConcatCode", d: "Outil open source pour rassembler les fichiers texte d’un projet.", tags: "Python • Open source"}
+    ]
+  },
+  en: {
+    name: "Samir Medjaher",
+    role: "IT Technician & Developer",
+    contact: ["Contact: duperopope.github.io/SamirMedjaher/contact.html", "Lyon metropolitan area, France", "github.com/Duperopope"],
+    profilTitle: "Professional Profile",
+    profil: "Qualified passenger transport driver with a Category D licence, Driver CPC and French professional certificate. Seeking a stable role in the Lyon area. My network-supervision background and digital projects demonstrate vigilance, autonomy and procedural discipline.",
+    skillsTitle: "Technical Skills",
+    skills: [
+      {h: "Development", v: "Python, JavaScript, C#, HTML/CSS, React.js, Node.js, Git/GitHub, VS Code, REST APIs"},
+      {h: "Systems & Network", v: "Linux, Windows, Networking (VLAN/LAN/WAN), PC build & repair, Troubleshooting, VM, Docker"},
+      {h: "Game Dev & 3D", v: "Unity, Unreal Engine, Blender, PCG, Level Design, Blueprint, Motion Matching"},
+      {h: "Tools", v: "Cursor IDE, Automation, Optimization, Technical documentation"}
+    ],
+    langTitle: "Languages",
+    langs: [{n: "French", l: "Fluent"}, {n: "English", l: "Intermediate"}],
+    intlTitle: "International Experience",
+    intl: [
+      {t: "Wales", p: "2019-2022", d: "Cultural immersion, professional English, adaptability."},
+      {t: "Kyoto, Japan", p: "2015", d: "Discovery of Japanese technology culture."}
+    ],
+    expTitle: "Professional Experience",
+    exp: [
+      {title: "Digital Tool Builder / Client Projects", date: "2025-2026", sub: "Personal and client projects", desc: "Created websites and practical tools, including FIMO Check and Construction Comores."},
+      {title: "Network Supervision Technician", date: "2024", sub: "Rhône Telecom", desc: "SFR network infrastructure supervision, field-team coordination, level 1-2 incident resolution."},
+      {title: "Wi-Fi Consultant & Network Support", date: "2023", sub: "Collège au Carré, Villeurbanne", desc: "Wi-Fi network diagnostics, hardware configuration, technical documentation, user training."},
+      {title: "Commercial Co-Manager", date: "2021-2022", sub: "La Poire Verte", desc: "Commercial management at markets/trade shows, international sourcing, logistics, client relations."}
+    ],
+    eduTitle: "Education",
+    edu: [
+      {title: "Professional Certificate - Road Passenger Transport Driver", date: "Nov 2025 - Mar 2026", sub: "French Ministry of Labour", desc: "National level-3 certification (311u). Rigour, stress management and responsibility in operational settings."},
+      {title: "Cybersecurity Bachelor coursework", date: "2023", sub: "CSB School, Lyon", desc: "Coursework in systems and network security and secure development."},
+      {title: "Self-Taught Training", date: "2023-2025", sub: "Personal development", desc: "Python, JavaScript, Unity, Unreal Engine, Linux - GitHub projects, active tech watch."},
+      {title: "DCG - Accounting & Management", date: "2012", sub: "Académie de Lyon", desc: "Accounting and Management diploma - solid administrative foundation."}
+    ],
+    projTitle: "Recent Work",
+    proj: [
+      {h: "FIMO Check", d: "Web tool supporting driving-time and rest-period compliance.", tags: "Transport • Compliance • Web"},
+      {h: "Construction Comores", d: "Client website delivered live and optimised for search visibility.", tags: "Client • Web • SEO"},
+      {h: "ConcatCode", d: "Open-source tool for combining a project’s text files.", tags: "Python • Open source"}
+    ]
+  }
+};
+
+
+const params=new URLSearchParams(location.search);
+const lang=params.get('lang')==='en'?'en':'fr';
+const mode=['transport','support'].includes(params.get('profile'))?params.get('profile'):'general';
+const d=DATA[lang];
+const en=lang==='en';
+document.documentElement.lang=lang;
+d.profil=en?'IT technician with experience in network supervision, Wi-Fi support and digital projects. I combine diagnosis, field-team coordination and documentation to support users and deliver practical tools. Based in the Lyon area.':'Technicien informatique avec une expérience en supervision réseau, support Wi-Fi et réalisation d’outils numériques. J’associe diagnostic, coordination terrain et documentation pour accompagner les utilisateurs et livrer des solutions concrètes. Basé dans la métropole de Lyon.';
+d.skills=d.skills.filter(s=>!['Game Dev & 3D','Outils','Tools'].includes(s.h));
+d.skills[0].v='Python, JavaScript, HTML/CSS, React.js, Node.js, Git/GitHub, APIs REST';
+d.skills[1].v=en?'Windows, Linux, Wi-Fi, LAN/WAN/VLAN, PC troubleshooting and virtual machines.':'Windows, Linux, Wi-Fi, LAN/WAN/VLAN, dépannage de postes et machines virtuelles.';
+d.skills.push({h:en?'Working practices':'Méthode',v:en?'Incident tracking, technical documentation, field-team coordination and user support.':'Suivi d’incidents, documentation technique, coordination terrain et accompagnement des utilisateurs.'});
+d.edu=d.edu.filter(it=>!it.title.includes('Autodidacte')&&!it.title.includes('Self-Taught'));
+d.edu.forEach(it=>{if(it.date==='2023'){it.title=en?'Cybersecurity coursework':'Formation en cybersécurité';it.desc=en?'Coursework in systems and network security.':'Enseignements suivis en sécurité des systèmes et réseaux.'}else if(it.date==='2012'){it.desc=''}});
+const keolis={title:en?'Passenger shuttle driver':'Conducteur de navette',date:'CDD',sub:'Keolis Lyon',desc:en?'Passenger transport in a Renault Trafic, urban and suburban routes. Passenger assistance, safety procedures and trip tracking using the TAD application.':'Transport de voyageurs en Renault Trafic sur circuits urbains et périurbains. Accueil, assistance, consignes de sécurité et suivi des courses avec l’application TAD.'};
+if(mode==='transport'){
+ d.role=en?'Passenger transport driver':'Conducteur de transport de voyageurs';
+ d.profil=en?'Category D licence and FIMO passenger transport qualification, with experience driving passenger shuttles in Lyon. Attentive to passengers, safety procedures and timetables. Seeking an urban, school or interurban driving role with supervised practical familiarisation.':'Titulaire du permis D et de la FIMO voyageurs, avec une expérience de conduite de navettes à Lyon. Attentif aux voyageurs, aux consignes de sécurité et aux horaires. Projet en transport urbain, scolaire ou interurbain, avec remise en main pratique encadrée.';
+ d.exp=[keolis,...d.exp.filter(it=>['2024','2023'].includes(it.date))];
+ d.skills=[{h:en?'Passenger transport':'Transport de voyageurs',v:en?'Category D and B licences, FIMO passenger qualification. Passenger shuttles and assistance.':'Permis D et B, FIMO voyageurs. Conduite de navettes, accueil et assistance des voyageurs.'},{h:en?'Operational skills':'Pratique opérationnelle',v:en?'Vehicle checks, safety procedures, timetable monitoring and incident management.':'Contrôles avant départ, consignes de sécurité, suivi des horaires et gestion des imprévus.'},{h:en?'Digital tools':'Outils numériques',v:en?'TAD trip tracking, incident reporting and technical documentation.':'Suivi des courses avec TAD, compte rendu d’incidents et documentation.'}];
+ d.proj=d.proj.slice(0,1);
+}else if(mode==='support'){
+ d.role=en?'Junior IT support technician':'Technicien support informatique junior';
+ d.profil=en?'Experience in network supervision, Wi-Fi support, incident diagnosis and field-team coordination. Seeking a first-line support, helpdesk or on-site support role with structured onboarding.':'Expérience professionnelle en supervision réseau, support Wi-Fi, diagnostic d’incidents et coordination d’intervenants. Je recherche un poste de support N1, helpdesk ou proximité avec accompagnement à la prise de poste.';
+ d.exp=[...d.exp.filter(it=>['2024','2023'].includes(it.date)),keolis];
+ d.skills=[{h:en?'Networks':'Réseaux',v:en?'NOC supervision, Wi-Fi, LAN/WAN/VLAN fundamentals and connectivity diagnostics.':'Supervision NOC, Wi-Fi, bases LAN/WAN/VLAN et diagnostic de connectivité.'},{h:en?'Systems':'Systèmes',v:en?'Windows and Linux fundamentals, workstation and peripheral troubleshooting.':'Bases Windows et Linux, dépannage de postes et périphériques.'},{h:en?'Tools and methods':'Outils et méthode',v:en?'Git/GitHub, VS Code, Python fundamentals, incident tracking and documentation.':'Git/GitHub, VS Code, bases Python, suivi d’incidents et documentation.'}];
+}
+const contact='https://duperopope.github.io/SamirMedjaher/contact.html';
+const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const item=it=>`<article class="item"><div class="item-head"><h3>${esc(it.title)}</h3><span class="date">${esc(it.date)}</span></div><div class="sub">${esc(it.sub)}</div>${it.desc?`<p class="desc">${esc(it.desc)}</p>`:''}</article>`;
+const projectUrls={'FIMO Check':'https://github.com/Duperopope/rse-rsn-calculator','Construction Comores':'https://github.com/Duperopope/artisans-comores','ConcatCode':'https://github.com/Duperopope/concat-code'};
+document.getElementById('sheet').innerHTML=`<header class="header"><div><p class="eyebrow">${en?'Curriculum vitae':'Parcours professionnel'}</p><h1>Samir Medjaher</h1><p class="role">${esc(d.role)}</p><p class="location">${en?'Lyon metropolitan area, France':'Métropole de Lyon'}</p></div><img class="portrait" src="assets/portrait.jpg" width="102" height="113" alt="Samir Medjaher"></header><p class="profile">${esc(d.profil)}</p><div class="cols"><div><section><h2>${en?'Experience':'Expérience'}</h2>${d.exp.map(item).join('')}</section><section><h2>${en?'Education':'Formation'}</h2>${d.edu.map(item).join('')}</section></div><aside class="sidebar"><section><h2>${en?'Skills':'Compétences'}</h2>${d.skills.map(s=>`<div class="skillgroup"><h3>${esc(s.h)}</h3><p>${esc(s.v)}</p></div>`).join('')}</section><section><h2>${en?'Selected projects':'Réalisations'}</h2>${d.proj.map(p=>`<article class="project"><h3>${projectUrls[p.h]?`<a href="${projectUrls[p.h]}">${esc(p.h)}</a>`:esc(p.h)}</h3><p>${esc(p.d)}</p></article>`).join('')}</section><section class="languages"><h2>${en?'Languages':'Langues'}</h2>${d.langs.map(l=>`<p><strong>${esc(l.n)}</strong><br>${esc(l.l)}</p>`).join('')}</section></aside></div><footer class="footer"><a href="${contact}">${contact}</a><div class="bottom"><a href="https://github.com/Duperopope">github.com/Duperopope</a><span>${en?'December 2026':'Décembre 2026'}</span></div></footer>`;
+const pdf=mode==='transport'?'CV-Samir-Medjaher-Transport-2026-corrige.pdf':mode==='support'?'CV-Samir-Medjaher-Support-IT-2026-corrige.pdf':en?'CV-Samir-Medjaher-EN.pdf':'CV-Samir-Medjaher-FR.pdf';
+document.getElementById('pdf-link').href=pdf;
+if(en){document.querySelector('.toolbar a').href='en.html';document.querySelector('.toolbar a').textContent='Back to portfolio';document.getElementById('pdf-link').textContent='Download PDF';document.getElementById('print-button').textContent='Print'}
+document.title='Samir Medjaher - '+d.role;
+</script></body></html>
