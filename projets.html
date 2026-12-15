@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b2427">
+  <meta name="referrer" content="no-referrer">
+  <title>Projets | Samir Medjaher</title>
+  <meta name="description" content="Mes outils métier, sites web et prototypes. Démos, code et documentation.">
+  <link rel="canonical" href="https://duperopope.github.io/SamirMedjaher/projets.html">
+  <link rel="alternate" hreflang="fr" href="https://duperopope.github.io/SamirMedjaher/projets.html">
+  <link rel="alternate" hreflang="en" href="https://duperopope.github.io/SamirMedjaher/projects.html">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="portfolio.css?v=3">
+  <link rel="stylesheet" href="profiles.css?v=3">
+</head>
+<body id="top">
+<a class="skip" href="#profil">Aller au contenu</a>
+<header class="dark">
+  <div class="wrap masthead">
+    <a class="brand" href="index.html" aria-label="SM. · Samir Medjaher · Accueil">SM<span>.</span></a>
+    <nav aria-label="Navigation principale">
+      <a href="projets.html" aria-current="page">Projets</a>
+      <a href="index.html#parcours">Parcours</a>
+      <a href="index.html#competences">Compétences</a>
+      <a href="interactif.html">Atelier <svg aria-hidden="true" class="icon" width="20" height="20" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </nav>
+    <div class="actions">
+      <div class="locale"><a href="projets.html" lang="fr" hreflang="fr" aria-label="FR · Français" aria-current="page">FR</a><span>/</span><a href="projects.html" lang="en" hreflang="en" aria-label="EN · English">EN</a></div>
+      <a class="button outline" href="contact.html">Me contacter <svg aria-hidden="true" class="icon" width="20" height="20" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </div>
+  </div>
+</header>
+<main id="profil" class="main-grid">
+  <div class="dark"><div class="wrap profile">
+    <div class="location">Samir Medjaher · Portfolio</div>
+    <h1>Mes <em>projets.</em></h1>
+    <p class="pitch">Du carnet de conduite à la simulation, je pars d’une question concrète. Voici les outils que j’utilise, les sites que j’ai réalisés et les idées que je teste encore.</p>
+  </div></div>
+  <div class="wrap portfolio-section">
+    <div class="filters" hidden>
+      <div role="group" aria-label="Filtrer les projets"><button type="button" data-filter="all" aria-pressed="true">Tout</button><button type="button" data-filter="outils" aria-pressed="false">Outils</button><button type="button" data-filter="web" aria-pressed="false">Web</button><button type="button" data-filter="lab" aria-pressed="false">Prototypes</button></div>
+      <span id="count" role="status" aria-live="polite"></span>
+    </div>
+    <article id="fimo" class="entry" data-category="outils">
+      <div class="label"><span>01</span> Application web</div>
+      <div class="case">
+        <h2>FIMO Check</h2><p class="tech">React · Node.js</p>
+        <p>Pendant ma formation de conducteur, j’ai créé un outil pour comparer les temps de conduite, de pause et de repos.</p><p>Je saisis les étapes d’une journée de travail et je peux relire le détail des calculs avant d’exporter le bilan en PDF.</p>
+        <div class="project-links"><a class="text-link" href="https://rse-rsn-calculator.onrender.com/" aria-label="Essayer · FIMO Check">Essayer <svg aria-hidden="true" class="icon" width="20" height="20" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="text-link" href="https://github.com/Duperopope/rse-rsn-calculator" aria-label="Voir le code · FIMO Check">Voir le code <svg aria-hidden="true" class="icon" width="20" height="20" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+      </div>
+      <div class="visual fimo" aria-hidden="true"><img src="assets/fimo-check.jpg" alt="" width="1080" height="687" loading="lazy"></div>
+    </article>
+    <article id="concat" class="entry" data-category="outils">
+      <div class="label"><span>02</span> Outil Python</div>
+      <div class="case">
+        <h2>ConcatCode</h2><p class="tech">Python · PyQt</p>
+        <p>Pour relire un projet, je rassemble ses fichiers source dans un document texte qui conserve le chemin de chaque fichier.</p><p>La commande fonctionne en local. Elle crée aussi une archive ZIP et ignore notamment les dossiers cachés et les dépendances. Je relis toujours l’export avant de le partager.</p>
+        <div class="project-links"><a class="text-link" href="https://github.com/Duperopope/concat-code" aria-label="Voir le code · ConcatCode">Voir le code <svg aria-hidden="true" class="icon" width="20" height="20" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+      </div>
+      <div class="visual concat" aria-hidden="true"><div class="terminal" aria-hidden="true"><div class="terminal-bar"><i></i><i></i><i></i></div><code><b>$</b> python Concatcode.py ./src<br><br>├─ <b>concat.txt</b><br>├─ <b>sources.zip</b><br>└─ <b>Source/</b></code></div></div>
+    </article>
+    <article id="comores" class="entry" data-category="web">
+      <div class="label"><span>03</span> Maquette client</div>
+      <div class="case">
+        <h2>Construction Comores</h2><p class="tech">Next.js · TypeScript</p>
+        <p>J’ai conçu un annuaire pour aider les particuliers à trouver un artisan du bâtiment aux Comores.</p><p>J’ai travaillé sur la présentation des métiers et les étapes d’une demande de devis. La maquette permet de télécharger le brouillon sur son appareil sans transmettre ses coordonnées.</p>
+        <div class="project-links"><a class="text-link" href="https://duperopope.github.io/artisans-comores/" aria-label="Voir la maquette · Construction Comores">Voir la maquette <svg aria-hidden="true" class="icon" width="20" height="20" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="text-link" href="https://github.com/Duperopope/artisans-comores" aria-label="Voir le code · Construction Comores">Voir le code <svg aria-hidden="true" class="icon" width="20" height="20" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+      </div>
+      <div class="visual comores" aria-hidden="true"><img src="assets/artisans-comores.jpg" alt="" width="1080" height="687" loading="lazy"></div>
+    </article>
+    <article id="atelier" class="entry" data-category="web">
+      <div class="label"><span>04</span> Site en ligne</div>
+      <div class="case">
+        <h2>Atelier Web</h2><p class="tech">HTML · CSS · JavaScript</p>
+        <p>Je conçois des sites pour les commerces de proximité, avec des exemples adaptés à leur activité.</p><p>Sur la démonstration d’un salon de coiffure, j’ai organisé la consultation des prestations, des tarifs et des informations pratiques sur mobile.</p>
+        <div class="project-links"><a class="text-link" href="https://duperopope.github.io/" aria-label="Visiter le site · Atelier Web">Visiter le site <svg aria-hidden="true" class="icon" width="20" height="20" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="text-link" href="https://github.com/Duperopope/duperopope.github.io" aria-label="Voir le code · Atelier Web">Voir le code <svg aria-hidden="true" class="icon" width="20" height="20" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+      </div>
+      <div class="visual atelier" aria-hidden="true"><img src="assets/atelier-web.jpg" alt="" width="1080" height="687" loading="lazy"></div>
+    </article>
+    <article id="monolith" class="entry" data-category="outils">
+      <div class="label"><span>05</span> Présentation</div>
+      <div class="case">
+        <h2>Monolith X</h2><p class="tech">Linux · Moonlight</p>
+        <p>Je voulais profiter de mes jeux PC depuis le salon. J’ai réuni ma bibliothèque, les actualités et les vidéos de mes créateurs préférés dans une interface pour téléviseur.</p><p>La présentation publique montre l’interface et ses usages. Aucun paquet d’installation n’est proposé au téléchargement.</p>
+        <div class="project-links"><a class="text-link" href="https://github.com/Duperopope/MonolithX" aria-label="Présentation · Monolith X">Présentation <svg aria-hidden="true" class="icon" width="20" height="20" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+      </div>
+      <div class="visual monolith" aria-hidden="true"><img src="assets/monolith-x.png" alt="" width="1080" height="687" loading="lazy"></div>
+    </article>
+    <article id="frame" class="entry compact" data-category="lab">
+      <div class="label"><span>06</span> Prototype en ligne</div>
+      <div class="case">
+        <h2>Frame Factory</h2><p class="tech">JavaScript · Web</p>
+        <p>J’explore la comparaison de configurations de jeu en fonction des paramètres choisis par le joueur.</p><p>Le prototype présente les réglages, un catalogue consultable et un changement de langue. Le moteur de calcul reste expérimental.</p>
+        <div class="project-links"><a class="text-link" href="https://duperopope.github.io/frame-factory/" aria-label="Ouvrir le prototype · Frame Factory">Ouvrir le prototype <svg aria-hidden="true" class="icon" width="20" height="20" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="text-link" href="https://github.com/Duperopope/frame-factory" aria-label="Voir le code · Frame Factory">Voir le code <svg aria-hidden="true" class="icon" width="20" height="20" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+      </div>
+
+    </article>
+    <article id="cortex" class="entry compact" data-category="lab">
+      <div class="label"><span>07</span> Recherche</div>
+      <div class="case">
+        <h2>Cortex Living</h2><p class="tech">Python</p>
+        <p>J’étudie la façon de relier des événements dans une mémoire locale pour les retrouver au bon moment.</p><p>La documentation décrit la boucle de traitement et ses limites à partir d’exemples enregistrés.</p>
+        <div class="project-links"><a class="text-link" href="https://duperopope.github.io/cortex-living/" aria-label="Documentation · Cortex Living">Documentation <svg aria-hidden="true" class="icon" width="20" height="20" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="text-link" href="https://github.com/Duperopope/cortex-living" aria-label="Voir le code · Cortex Living">Voir le code <svg aria-hidden="true" class="icon" width="20" height="20" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+      </div>
+
+    </article>
+    <article id="rimwork" class="entry compact" data-category="lab">
+      <div class="label"><span>08</span> Simulation</div>
+      <div class="case">
+        <h2>Rimwork</h2><p class="tech">C# · .NET</p>
+        <p>Je simule des interactions entre agents pour observer comment un monde évolue au fil des cycles.</p><p>Le dépôt propose un diagnostic en ligne de commande pour observer la simulation sur un nombre de cycles donné. Le jeu reste en développement.</p>
+        <div class="project-links"><a class="text-link" href="https://github.com/Duperopope/rimwork" aria-label="Voir le code · Rimwork">Voir le code <svg aria-hidden="true" class="icon" width="20" height="20" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+      </div>
+
+    </article>
+    <article id="wakfu" class="entry compact" data-category="lab">
+      <div class="label"><span>09</span> Prototype de bureau</div>
+      <div class="case">
+        <h2>Wakfu Assistant</h2><p class="tech">Rust · Tauri</p>
+        <p>J’expérimente avec un affichage complémentaire pour suivre une session de jeu et consulter ses statistiques.</p><p>Je travaille sur la lisibilité des informations dans une fenêtre compacte à côté du jeu. Le dépôt présente le travail en cours.</p>
+        <div class="project-links"><a class="text-link" href="https://github.com/Duperopope/wakfu-assistant" aria-label="Voir le code · Wakfu Assistant">Voir le code <svg aria-hidden="true" class="icon" width="20" height="20" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+      </div>
+
+    </article>
+    <article id="kairos" class="entry compact" data-category="web">
+      <div class="label"><span>10</span> Modèle de site</div>
+      <div class="case">
+        <h2>Kairos Forge</h2><p class="tech">Next.js · TypeScript</p>
+        <p>Je réutilise une même base pour démarrer des sites vitrines avec une navigation mobile et un formulaire de démonstration.</p><p>Les pages, les textes et le service de contact sont à adapter à chaque activité.</p>
+        <div class="project-links"><a class="text-link" href="https://github.com/Duperopope/kairos-forge-nextjs-template" aria-label="Voir le code · Kairos Forge">Voir le code <svg aria-hidden="true" class="icon" width="20" height="20" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+      </div>
+
+    </article>
+    <article id="aimer" class="entry compact" data-category="lab">
+      <div class="label"><span>11</span> Prototype local</div>
+      <div class="case">
+        <h2>Aimer</h2><p class="tech">Python · Vision</p>
+        <p>J’explore la détection d’objets dans des images et la présentation des résultats dans un navigateur.</p><p>Le site public présente les étapes d’installation. L’analyse se fait dans l’application locale.</p>
+        <div class="project-links"><a class="text-link" href="https://duperopope.github.io/aimer-object-detection/" aria-label="Documentation · Aimer">Documentation <svg aria-hidden="true" class="icon" width="20" height="20" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="text-link" href="https://github.com/Duperopope/aimer-object-detection" aria-label="Voir le code · Aimer">Voir le code <svg aria-hidden="true" class="icon" width="20" height="20" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+      </div>
+
+    </article>
+    <article id="freya" class="entry compact" data-category="lab">
+      <div class="label"><span>12</span> Prototype local</div>
+      <div class="case">
+        <h2>Freya</h2><p class="tech">Python · Web</p>
+        <p>J’essaie plusieurs façons de piloter un assistant local depuis une ligne de commande et une interface web.</p><p>Le projet nécessite un moteur configuré à part pour exécuter les modèles.</p>
+        <div class="project-links"><a class="text-link" href="https://github.com/Duperopope/freya" aria-label="Voir le code · Freya">Voir le code <svg aria-hidden="true" class="icon" width="20" height="20" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+      </div>
+
+    </article>
+    <article id="optimizer" class="entry compact" data-category="lab">
+      <div class="label"><span>13</span> Prototype web</div>
+      <div class="case">
+        <h2>Wakfu Optimizer</h2><p class="tech">Next.js · React</p>
+        <p>Je travaille sur un outil de préparation de configurations de jeu à partir de données locales.</p><p>Le dépôt décrit la préparation des données et le lancement de l’interface de développement.</p>
+        <div class="project-links"><a class="text-link" href="https://github.com/Duperopope/wakfu-optimizer" aria-label="Voir le code · Wakfu Optimizer">Voir le code <svg aria-hidden="true" class="icon" width="20" height="20" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+      </div>
+
+    </article>
+    <p class="more"><a class="text-link" href="interactif.html#portfolioSection">Voir aussi mes essais vidéo dans l’atelier <svg aria-hidden="true" class="icon" width="20" height="20" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></p>
+  </div>
+</main>
+<script src="portfolio.js?v=3" defer></script>
+<script src="portfolio-analytics.js?v=2" defer></script>
+<footer class="dark cv-footer">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Prenons <em>contact.</em></h2>
+      <a class="button primary" href="contact.html">Me contacter <svg aria-hidden="true" class="icon" width="20" height="20" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </div>
+    <div class="footer-links">
+      <a class="brand" href="#top" aria-label="SM. · Haut de page">SM<span>.</span></a>
+      <a href="https://github.com/Duperopope">GitHub <svg aria-hidden="true" class="icon" width="20" height="20" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      <a href="privacy.html">Confidentialité</a>
+      <span id="analytics-choice"></span>
+      <a class="back-up" href="#top">Retour en haut <svg aria-hidden="true" class="icon" width="20" height="20" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
