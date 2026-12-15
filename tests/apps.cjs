@@ -8,15 +8,17 @@ const base=process.argv[2] || 'http://127.0.0.1:38487/';
   await p.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());
   await p.goto(base+(lang==='fr'?'applications.html':'apps.html'));
   await p.evaluate(()=>document.fonts.ready);
-  assert.equal(await p.locator('.app-item').count(),6);
-  assert.equal(await p.locator('.try-task').count(),6);
-  assert.equal(await p.locator('.guide-grid>div').count(),3);
-  assert.equal(await p.locator('.guide-grid a[href$="#demo"]').count(),3);
-  assert.equal(await p.locator('.guide-grid a[href="https://github.com/Duperopope/concat-code#demo"]').count(),1);
+  assert.equal(await p.locator('.app-item').count(),9);
+  assert.equal(await p.locator('.presentation-link').count(),9);
+  assert.equal(await p.locator('.app-requirements').count(),3);
+  assert.equal(await p.locator('.try-task').count(),9);
+  assert.equal(await p.locator('.download-list .app-item').count(),3);
+  assert.equal(await p.locator('.download-list a[href$="#demo"]').count(),3);
+  assert.equal(await p.locator('.download-list a[href="https://github.com/Duperopope/concat-code#demo"]').count(),1);
   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),width);
-  assert.equal(await p.locator('.app-actions a.button').count(),6);
-  assert.equal(await p.locator('.app-actions .demo-link[href$="#demo"]').count(),6);
-  for(const item of await p.locator('.app-item').all()){
+  assert.equal(await p.locator('.app-actions a.button').count(),9);
+  assert.equal(await p.locator('.app-actions .demo-link[href$="#demo"]').count(),9);
+  for(const item of await p.locator('section[aria-labelledby="browser-title"] .app-item').all()){
    const open=await item.locator('a.button').getAttribute('href');
    assert.equal(await item.locator('.demo-link').getAttribute('href'),open+'#demo');
   }
@@ -35,13 +37,13 @@ const base=process.argv[2] || 'http://127.0.0.1:38487/';
  if (process.env.GENERATE_SHARE === '1') for (const en of [false,true]) {
  const p=await b.newPage({viewport:{width:1200,height:630}});
  await p.goto(base+(en?'apps.html':'applications.html'));
- await p.addStyleTag({content:'header,.skip,.apps-heading>a,.app-list,.download-guides,.app-install,.apps-main>a,footer{display:none!important}.apps-main{padding:60px}.apps-heading{margin:0}.apps-heading h1{font-size:70px}.apps-heading>p:not(.label){font-size:18px}'});
+ await p.addStyleTag({content:'header,.skip,.apps-heading>a,.catalogue-title,.app-list,.download-guides,.app-install,.apps-main>a,footer{display:none!important}.apps-main{padding:60px}.apps-heading{margin:0}.apps-heading h1{font-size:60px}.apps-heading>p:not(.label){font-size:18px}'});
  await p.evaluate(() => {
   const panel=document.createElement('div');panel.style.cssText='display:flex;gap:40px;margin-top:55px;align-items:center';
   [...document.querySelectorAll('.app-brand')].slice(0,3).forEach(brand=>{
    const copy=brand.cloneNode(true);copy.style.cssText='display:flex;gap:15px;align-items:center';
    copy.querySelector('span')?.remove();copy.querySelector('img').style.cssText='width:48px;height:48px;margin:0';
-   copy.querySelector('h2').style.cssText='font-size:22px;margin:0';panel.append(copy);
+   copy.querySelector('h3').style.cssText='font-size:22px;margin:0';panel.append(copy);
   });document.querySelector('.apps-heading').append(panel);
  });
  await p.evaluate(()=>document.fonts.ready);

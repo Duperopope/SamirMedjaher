@@ -1,0 +1,2 @@
+# WebVTT cues use blank-line separators, including after the final cue.
+assets/presentations/*.vtt whitespace=-blank-at-eof

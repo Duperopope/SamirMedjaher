@@ -1,0 +1,210 @@
+[
+  {
+    "id": "caproute",
+    "name": "CapRoute",
+    "icon": "caproute.svg",
+    "url": "https://duperopope.github.io/caproute/",
+    "install": true,
+    "fr": {
+      "audience": "Conducteurs de cars, bus et poids lourds",
+      "title": "Quel budget carburant prévoir pour ce trajet ?",
+      "text": "Renseignez les dimensions, le poids et la consommation de votre véhicule. Préparez le parcours, repérez les manœuvres et estimez le coût du carburant.",
+      "example": "Dans l’exemple, changez la consommation pour voir le budget du trajet évoluer.",
+      "trial": "Estimer le coût du trajet",
+      "note": "Une aide à la préparation : vérifiez toujours les restrictions et la signalisation sur la route."
+    },
+    "en": {
+      "audience": "Coach, bus and truck drivers",
+      "title": "How much fuel will this trip cost?",
+      "text": "Enter your vehicle’s dimensions, weight and fuel consumption. Plan the route, check manoeuvres and estimate the fuel cost.",
+      "example": "In the example, change fuel consumption to see the trip budget update.",
+      "trial": "Estimate the trip cost",
+      "note": "A planning aid: always check road restrictions and signs along the way."
+    }
+  },
+  {
+    "id": "lignepilote",
+    "name": "LignePilote",
+    "icon": "lignepilote.svg",
+    "url": "https://duperopope.github.io/caproute/tcl/",
+    "install": true,
+    "fr": {
+      "audience": "Voyageurs et conducteurs du réseau TCL",
+      "title": "Trouvez le prochain arrêt dans le bon sens.",
+      "text": "Avant une prise de service ou un déplacement, retrouvez les arrêts dans l’ordre et vérifiez le sens de la ligne sur le réseau lyonnais.",
+      "example": "Sur la ligne C1, inversez le sens à Interpol et retrouvez l’arrêt suivant.",
+      "trial": "Explorer la ligne C1",
+      "note": "Application indépendante, sans affiliation avec TCL."
+    },
+    "en": {
+      "audience": "TCL passengers and drivers",
+      "title": "Find the next stop in the right direction.",
+      "text": "Before starting a shift or making a journey, check the stops in order and the direction of your route on the Lyon network.",
+      "example": "On route C1, reverse the direction at Interpol and find the next stop.",
+      "trial": "Explore route C1",
+      "note": "An independent app, not affiliated with TCL."
+    }
+  },
+  {
+    "id": "colispret",
+    "name": "ColisPrêt",
+    "icon": "colispret.svg",
+    "url": "https://duperopope.github.io/colispret/",
+    "install": true,
+    "repo": "colispret",
+    "fr": {
+      "audience": "Petites boutiques, associations et particuliers",
+      "title": "Préparez vos étiquettes sans recopier les adresses.",
+      "text": "Gardez vos destinataires sur votre appareil, préparez un envoi et imprimez son étiquette ou son bon de livraison. Aucun compte à créer.",
+      "example": "Choisissez un destinataire fictif, puis la première case libre sur une planche A4 déjà entamée.",
+      "trial": "Préparer une étiquette d’exemple",
+      "note": "Étiquettes A4 ou 100 × 150 mm. Le QR contient une référence, pas l’adresse. Sans affranchissement ni suivi des colis en direct."
+    },
+    "en": {
+      "audience": "Small shops, community groups and individuals",
+      "title": "Print labels without typing addresses again.",
+      "text": "Keep recipients on your device, prepare a shipment and print its label or delivery note. No account needed.",
+      "example": "Choose a sample recipient, then the first unused position on a partly used A4 label sheet.",
+      "trial": "Prepare a sample label",
+      "note": "A4 or 100 × 150 mm labels. The QR contains a reference, not the address. No postage purchase or live parcel tracking."
+    }
+  },
+  {
+    "id": "fimo-check",
+    "name": "FIMO Check",
+    "icon": "fimo-icon.svg",
+    "url": "https://rse-rsn-calculator.onrender.com/",
+    "fr": {
+      "audience": "Conducteurs et personnes en formation",
+      "title": "Comprenez ce qu’une pause change dans votre journée.",
+      "text": "Remettez vos temps de conduite, de pause et de repos dans l’ordre. Relisez le calcul et conservez un bilan PDF.",
+      "example": "Comparez une pause de 30 minutes à une pause de 45 minutes sur la même journée fictive.",
+      "trial": "Comparer deux pauses",
+      "note": "Un outil pédagogique pour comprendre les calculs, sans garantie de conformité d’une situation réelle."
+    },
+    "en": {
+      "audience": "Drivers and trainees",
+      "title": "See how a break changes your working day.",
+      "text": "Put driving, break and rest periods in order. Review the calculation and save a PDF report.",
+      "example": "Compare a 30-minute break with a 45-minute break on the same sample day.",
+      "trial": "Compare two breaks",
+      "note": "An educational tool for understanding the calculations, not a guarantee of compliance in a real situation."
+    }
+  },
+  {
+    "id": "frame-factory",
+    "name": "FRAME Factory",
+    "icon": "frame-icon.svg",
+    "url": "https://duperopope.github.io/frame-factory/",
+    "fr": {
+      "audience": "Joueurs de Warframe",
+      "title": "Gardez vos réglages pour la prochaine session.",
+      "text": "Choisissez une faction et les paramètres d’un scénario, puis enregistrez-les dans un fichier que vous pourrez rouvrir.",
+      "example": "Exportez un scénario d’exemple sans modifier celui que vous avez déjà préparé.",
+      "trial": "Exporter un scénario d’exemple",
+      "note": "Une interface de préparation ; elle ne lance pas de partie et ne calcule pas de score."
+    },
+    "en": {
+      "audience": "Warframe players",
+      "title": "Keep your settings for the next session.",
+      "text": "Choose a faction and scenario settings, then save them in a file you can open again.",
+      "example": "Export an example scenario without changing one you have already prepared.",
+      "trial": "Export an example scenario",
+      "note": "A preparation interface; it does not run a game or calculate a score."
+    }
+  },
+  {
+    "id": "artisans-comores",
+    "name": "Artisans Comores",
+    "icon": "artisans-icon.svg",
+    "url": "https://duperopope.github.io/artisans-comores/",
+    "fr": {
+      "audience": "Personnes qui préparent des travaux",
+      "title": "Mettez votre projet de travaux au clair.",
+      "text": "Parcourez les métiers du bâtiment et rassemblez les détails de votre projet dans un brouillon à télécharger.",
+      "example": "Choisissez un service et préparez une demande fictive, sans l’envoyer à qui que ce soit.",
+      "trial": "Préparer un brouillon de travaux",
+      "note": "Maquette de démonstration : les profils et les réalisations sont fictifs. Aucune mise en relation n’est effectuée."
+    },
+    "en": {
+      "audience": "People planning building work",
+      "title": "Put your building project into words.",
+      "text": "Browse construction trades and collect your project details in a draft you can download.",
+      "example": "Choose a service and prepare a sample enquiry without sending it to anyone.",
+      "trial": "Prepare a sample project brief",
+      "note": "A demonstration: profiles and projects are fictional. No introductions to tradespeople are made."
+    }
+  },
+  {
+    "id": "concat-code",
+    "name": "ConcatCode",
+    "mark": "Cc",
+    "repo": "concat-code",
+    "fr": {
+      "audience": "Personnes qui écrivent ou relisent du code",
+      "title": "Relisez un projet sans ouvrir chaque fichier.",
+      "text": "Rassemblez les fichiers choisis dans un document texte qui garde leurs noms et leurs emplacements. Une archive ZIP permet aussi de les conserver ensemble.",
+      "example": "L’essai rassemble trois petits fichiers fictifs : ouvrez le résultat et retrouvez le texte « Bonjour ».",
+      "trial": "Suivre le premier essai",
+      "requirements": "Un ordinateur avec Python 3.10 ou plus récent. L’essai peut se lancer dans un terminal ; le guide explique aussi l’interface graphique.",
+      "note": "Relisez les fichiers exportés avant de les partager."
+    },
+    "en": {
+      "audience": "People writing or reviewing code",
+      "title": "Review a project without opening every file.",
+      "text": "Combine selected files into one text document that keeps their names and locations. A ZIP archive also keeps them together.",
+      "example": "The trial combines three small sample files: open the result and find the word “Bonjour”.",
+      "trial": "Follow the first-run guide",
+      "requirements": "A computer with Python 3.10 or later. Run the trial in a terminal, or follow the guide for the graphical interface.",
+      "note": "Review exported files before sharing them."
+    }
+  },
+  {
+    "id": "wakfu-assistant",
+    "name": "Wakfu Assistant Web",
+    "mark": "Wa",
+    "repo": "wakfu-assistant",
+    "fr": {
+      "audience": "Joueurs de Wakfu disposant d’un relevé de classement",
+      "title": "Retrouvez les joueurs qui vous intéressent.",
+      "text": "Ouvrez un relevé de classement enregistré, cherchez un nom ou une guilde, puis gardez uniquement les profils utiles dans un nouveau fichier.",
+      "example": "Dans le relevé fictif fourni, cherchez Alizés et exportez les profils de Soren et Lina.",
+      "trial": "Essayer le relevé Alizés",
+      "requirements": "Un ordinateur et un navigateur récent. Téléchargez puis décompressez l’archive du lecteur web ; aucune installation du jeu n’est nécessaire.",
+      "note": "Lecture locale, sans connexion au jeu ni classement en direct. Vos relevés doivent être au format JSON attendu par le lecteur."
+    },
+    "en": {
+      "audience": "Wakfu players with a saved ranking file",
+      "title": "Find the players you want to keep track of.",
+      "text": "Open a saved ranking, search for a name or guild, then keep the profiles you need in a new file.",
+      "example": "In the included sample, search for Alizés and export Soren and Lina’s profiles.",
+      "trial": "Try the Alizés sample",
+      "requirements": "A computer and a recent browser. Download and extract the web reader archive; the game does not need to be installed.",
+      "note": "Reads local files, with no game connection or live rankings. Ranking files must use the JSON format expected by the reader."
+    }
+  },
+  {
+    "id": "kairos-forge",
+    "name": "Kairos Forge",
+    "mark": "Kf",
+    "repo": "kairos-forge-nextjs-template",
+    "fr": {
+      "audience": "Personnes qui savent modifier et lancer un site web",
+      "title": "Démarrez un site de présentation avec cinq pages prêtes.",
+      "text": "Partez d’une base de site pour une petite activité, puis remplacez les textes, les couleurs et les informations par les vôtres.",
+      "example": "Lancez l’exemple de studio, changez son titre et retrouvez votre texte sur la page d’accueil.",
+      "trial": "Personnaliser la première page",
+      "requirements": "Un ordinateur avec Node.js 22 et npm, et l’usage du terminal. Ce modèle est à installer localement, pas un service de création de site en ligne.",
+      "note": "L’hébergement et le service d’envoi du formulaire restent à configurer."
+    },
+    "en": {
+      "audience": "People comfortable editing and running a website",
+      "title": "Start a business website with five pages ready to adapt.",
+      "text": "Use a starting website for a small business, then replace the text, colours and details with your own.",
+      "example": "Run the sample studio site, change its title and see your text on the homepage.",
+      "trial": "Personalise the first page",
+      "requirements": "A computer with Node.js 22 and npm, plus familiarity with a terminal. Install this template locally; it is not an online website builder.",
+      "note": "Hosting and contact form delivery still need to be configured."
+    }
+  }
+]

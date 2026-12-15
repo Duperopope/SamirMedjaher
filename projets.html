@@ -6,13 +6,19 @@
   <meta name="theme-color" content="#0b2427">
   <meta name="referrer" content="no-referrer">
   <title>Projets | Samir Medjaher</title>
-  <meta name="description" content="Mes outils métier, sites web et prototypes. Démos, code et documentation.">
+  <meta name="description" content="Préparer un trajet, comprendre une journée de conduite ou relire un projet : mes réalisations, leurs exemples et ce qu’elles permettent de faire.">
   <link rel="canonical" href="https://duperopope.github.io/SamirMedjaher/projets.html">
   <link rel="alternate" hreflang="fr" href="https://duperopope.github.io/SamirMedjaher/projets.html">
   <link rel="alternate" hreflang="en" href="https://duperopope.github.io/SamirMedjaher/projects.html">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="portfolio.css?v=3">
   <link rel="stylesheet" href="profiles.css?v=3">
+<meta property="og:title" content="Des projets nés de besoins concrets · Samir Medjaher">
+<meta property="og:description" content="Préparer un trajet, comprendre une journée de conduite ou relire un projet : mes réalisations, leurs exemples et ce qu’elles permettent de faire.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://duperopope.github.io/SamirMedjaher/projets.html">
+<meta property="og:image" content="https://duperopope.github.io/SamirMedjaher/assets/apps-share.png">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body id="top">
 <a class="skip" href="#profil">Aller au contenu</a>
@@ -38,7 +44,7 @@
     <p class="pitch">Du carnet de conduite à la simulation, je pars d’une question concrète. Voici les outils que j’utilise, les sites que j’ai réalisés et les idées que je teste encore.</p>
   </div></div>
   <div class="wrap portfolio-section">
-    <p class="app-discovery"><a class="text-link" href="applications.html">Applications gratuites pour le transport et les envois →</a></p>
+    <p class="app-discovery"><a class="text-link" href="applications.html">Trouver un outil et voir comment l’utiliser →</a></p>
     <div class="filters" hidden>
       <div role="group" aria-label="Filtrer les projets"><button type="button" data-filter="all" aria-pressed="true">Tout</button><button type="button" data-filter="outils" aria-pressed="false">Outils</button><button type="button" data-filter="web" aria-pressed="false">Web</button><button type="button" data-filter="lab" aria-pressed="false">Prototypes</button></div>
       <span id="count" role="status" aria-live="polite"></span>
@@ -47,8 +53,8 @@
       <div class="label"><span>01</span> Application web</div>
       <div class="case">
         <h2>FIMO Check</h2><p class="tech">React · Node.js</p>
-        <p>Pendant ma formation de conducteur, j’ai créé un outil pour comparer les temps de conduite, de pause et de repos.</p><p>Je saisis les étapes d’une journée de travail et je peux relire le détail des calculs avant d’exporter le bilan en PDF.</p>
-        <div class="project-links"><a class="text-link" href="https://rse-rsn-calculator.onrender.com/" aria-label="Essayer · FIMO Check">Essayer <svg aria-hidden="true" class="icon" width="20" height="20" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="text-link" href="https://github.com/Duperopope/rse-rsn-calculator" aria-label="Voir le code · FIMO Check">Voir le code <svg aria-hidden="true" class="icon" width="20" height="20" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="text-link" href="https://github.com/Duperopope/rse-rsn-calculator/releases/latest" aria-label="Téléchargements · FIMO Check">Téléchargements <span aria-hidden="true">↗</span></a></div>
+        <p>Pendant ma formation de conducteur, je voulais comprendre l’effet d’une pause sur une journée de travail. FIMO Check permet de remettre les activités dans l’ordre et de relire le calcul.</p><p>L’exemple compare une pause de 30 minutes à une pause de 45 minutes. Le bilan s’exporte en PDF ; cet outil reste une aide pédagogique.</p>
+        <div class="project-links"><a class="text-link" href="presentation-fimo-check.html#video" aria-label="Présentation en vidéo · FIMO Check">Présentation en vidéo</a><a class="text-link" href="https://rse-rsn-calculator.onrender.com/" aria-label="Essayer · FIMO Check">Essayer <svg aria-hidden="true" class="icon" width="20" height="20" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="text-link" href="https://github.com/Duperopope/rse-rsn-calculator" aria-label="Voir le code · FIMO Check">Voir le code <svg aria-hidden="true" class="icon" width="20" height="20" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="text-link" href="https://github.com/Duperopope/rse-rsn-calculator/releases/latest" aria-label="Téléchargements · FIMO Check">Téléchargements <span aria-hidden="true">↗</span></a></div>
       </div>
       <div class="visual fimo" aria-hidden="true"><img src="assets/fimo-check.jpg" alt="" width="1080" height="687" loading="lazy"></div>
     </article>
@@ -56,17 +62,17 @@
       <div class="label"><span>02</span> Outil Python</div>
       <div class="case">
         <h2>ConcatCode</h2><p class="tech">Python · PyQt</p>
-        <p>Pour relire un projet, je rassemble ses fichiers source dans un document texte qui conserve le chemin de chaque fichier.</p><p>Dans l’interface ou le terminal, je crée aussi une archive ZIP en respectant les exclusions Git. Je relis toujours l’export avant de le partager.</p>
-        <div class="project-links"><a class="text-link" href="https://github.com/Duperopope/concat-code" aria-label="Voir le code · ConcatCode">Voir le code <svg aria-hidden="true" class="icon" width="20" height="20" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="text-link" href="https://github.com/Duperopope/concat-code/releases/latest" aria-label="Téléchargements · ConcatCode">Téléchargements <span aria-hidden="true">↗</span></a></div>
+        <p>Quand je relis un projet, ouvrir chaque fichier devient vite fastidieux. ConcatCode rassemble les sources dans un document qui conserve leurs noms et leurs emplacements.</p><p>Un premier essai regroupe trois fichiers fictifs et crée aussi une archive ZIP. Il faut Python 3.10 ou plus récent ; les fichiers exportés restent à relire avant partage.</p>
+        <div class="project-links"><a class="text-link" href="presentation-concat-code.html#video" aria-label="Présentation en vidéo · ConcatCode">Présentation en vidéo</a><a class="text-link" href="https://github.com/Duperopope/concat-code" aria-label="Voir le code · ConcatCode">Voir le code <svg aria-hidden="true" class="icon" width="20" height="20" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="text-link" href="https://github.com/Duperopope/concat-code/releases/latest" aria-label="Téléchargements · ConcatCode">Téléchargements <span aria-hidden="true">↗</span></a></div>
       </div>
       <div class="visual concat" aria-hidden="true"><div class="terminal" aria-hidden="true"><div class="terminal-bar"><i></i><i></i><i></i></div><code><b>$</b> python ConcatCode.pyz ./src<br><br>├─ <b>concat.txt</b><br>├─ <b>sources.zip</b><br>└─ <b>Source/</b></code></div></div>
     </article>
     <article id="comores" class="entry" data-category="web">
       <div class="label"><span>03</span> Maquette client</div>
       <div class="case">
-        <h2>Construction Comores</h2><p class="tech">Next.js · TypeScript</p>
-        <p>J’ai conçu cette maquette d’annuaire sous le nom Artisans Comores. Elle présente quatre profils fictifs de professionnels du bâtiment.</p><p>J’ai travaillé sur la présentation des métiers et les étapes d’une demande de devis. La maquette permet de télécharger le brouillon sur son appareil sans transmettre ses coordonnées.</p>
-        <div class="project-links"><a class="text-link" href="https://duperopope.github.io/artisans-comores/" aria-label="Voir la maquette · Construction Comores">Voir la maquette <svg aria-hidden="true" class="icon" width="20" height="20" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="text-link" href="https://github.com/Duperopope/artisans-comores" aria-label="Voir le code · Construction Comores">Voir le code <svg aria-hidden="true" class="icon" width="20" height="20" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="text-link" href="https://github.com/Duperopope/artisans-comores/releases/latest" aria-label="Téléchargements · Construction Comores">Téléchargements <span aria-hidden="true">↗</span></a></div>
+        <h2>Artisans Comores</h2><p class="tech">Next.js · TypeScript</p>
+        <p>Avant de demander des travaux, il faut pouvoir décrire son besoin. Artisans Comores propose de parcourir les métiers et de préparer un brouillon à télécharger.</p><p>L’essai vous fait choisir un service puis préciser un projet. Les profils et les réalisations sont fictifs : aucune demande n’est envoyée et aucun artisan n’est contacté.</p>
+        <div class="project-links"><a class="text-link" href="presentation-artisans-comores.html#video" aria-label="Présentation en vidéo · Artisans Comores">Présentation en vidéo</a><a class="text-link" href="https://duperopope.github.io/artisans-comores/" aria-label="Voir la maquette · Artisans Comores">Voir la maquette <svg aria-hidden="true" class="icon" width="20" height="20" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="text-link" href="https://github.com/Duperopope/artisans-comores" aria-label="Voir le code · Artisans Comores">Voir le code <svg aria-hidden="true" class="icon" width="20" height="20" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="text-link" href="https://github.com/Duperopope/artisans-comores/releases/latest" aria-label="Téléchargements · Artisans Comores">Téléchargements <span aria-hidden="true">↗</span></a></div>
       </div>
       <div class="visual comores" aria-hidden="true"><img src="assets/artisans-comores.jpg" alt="" width="1080" height="687" loading="lazy"></div>
     </article>
@@ -91,9 +97,9 @@
     <article id="frame" class="entry compact" data-category="lab">
       <div class="label"><span>06</span> Prototype en ligne</div>
       <div class="case">
-        <h2>Frame Factory</h2><p class="tech">JavaScript · Web</p>
-        <p>J’ai conçu une interface pour préparer un scénario de jeu et retrouver ses réglages d’une session à l’autre.</p><p>Le prototype présente les réglages, un catalogue consultable et un changement de langue. Il permet d’exporter les paramètres choisis, sans calculer de score.</p>
-        <div class="project-links"><a class="text-link" href="https://duperopope.github.io/frame-factory/" aria-label="Ouvrir le prototype · Frame Factory">Ouvrir le prototype <svg aria-hidden="true" class="icon" width="20" height="20" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="text-link" href="https://github.com/Duperopope/frame-factory" aria-label="Voir le code · Frame Factory">Voir le code <svg aria-hidden="true" class="icon" width="20" height="20" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="text-link" href="https://github.com/Duperopope/frame-factory/releases/latest" aria-label="Télécharger · Frame Factory">Télécharger <svg aria-hidden="true" class="icon" width="20" height="20" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+        <h2>FRAME Factory</h2><p class="tech">JavaScript · Web</p>
+        <p>Pour préparer une session de Warframe, je voulais garder mes choix plutôt que les refaire à chaque fois. FRAME Factory rassemble les paramètres d’un scénario dans un fichier que l’on peut rouvrir.</p><p>L’essai permet de choisir une faction et d’exporter un scénario d’exemple. Cette interface de préparation ne lance pas de partie et ne calcule pas de score.</p>
+        <div class="project-links"><a class="text-link" href="presentation-frame-factory.html#video" aria-label="Présentation en vidéo · FRAME Factory">Présentation en vidéo</a><a class="text-link" href="https://duperopope.github.io/frame-factory/" aria-label="Ouvrir le prototype · FRAME Factory">Ouvrir le prototype <svg aria-hidden="true" class="icon" width="20" height="20" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="text-link" href="https://github.com/Duperopope/frame-factory" aria-label="Voir le code · FRAME Factory">Voir le code <svg aria-hidden="true" class="icon" width="20" height="20" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="text-link" href="https://github.com/Duperopope/frame-factory/releases/latest" aria-label="Télécharger · FRAME Factory">Télécharger <svg aria-hidden="true" class="icon" width="20" height="20" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
       </div>
 
     </article>
@@ -118,9 +124,9 @@
     <article id="wakfu" class="entry compact" data-category="lab">
       <div class="label"><span>09</span> Lecteur web et prototype</div>
       <div class="case">
-        <h2>Wakfu Assistant</h2><p class="tech">JavaScript · Rust · Tauri</p>
-        <p>J’ai créé un lecteur de classements JSON pour rechercher des joueurs, filtrer les résultats et exporter une sélection.</p><p>Le lecteur web fonctionne localement, hors ligne et sans connexion au jeu. L’application de bureau Windows reste un prototype sans installeur distribué.</p>
-        <div class="project-links"><a class="text-link" href="https://github.com/Duperopope/wakfu-assistant" aria-label="Voir le code · Wakfu Assistant">Voir le code <svg aria-hidden="true" class="icon" width="20" height="20" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="text-link" href="https://github.com/Duperopope/wakfu-assistant/releases/latest" aria-label="Télécharger le lecteur web · Wakfu Assistant">Télécharger le lecteur web <svg aria-hidden="true" class="icon" width="20" height="20" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+        <h2>Wakfu Assistant Web</h2><p class="tech">JavaScript · Rust · Tauri</p>
+        <p>Un relevé de classement peut contenir bien plus de joueurs que ceux que l’on cherche. Le lecteur web permet de filtrer un fichier enregistré par nom ou par guilde, puis d’exporter une sélection.</p><p>Dans l’exemple fictif, cherchez Alizés et gardez Soren et Lina. Un navigateur suffit après extraction de l’archive ; aucune connexion au jeu ni classement en direct. La version de bureau Windows reste un prototype.</p>
+        <div class="project-links"><a class="text-link" href="presentation-wakfu-assistant.html#video" aria-label="Présentation en vidéo · Wakfu Assistant Web">Présentation en vidéo</a><a class="text-link" href="https://github.com/Duperopope/wakfu-assistant" aria-label="Voir le code · Wakfu Assistant">Voir le code <svg aria-hidden="true" class="icon" width="20" height="20" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="text-link" href="https://github.com/Duperopope/wakfu-assistant/releases/latest" aria-label="Télécharger le lecteur web · Wakfu Assistant">Télécharger le lecteur web <svg aria-hidden="true" class="icon" width="20" height="20" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
       </div>
 
     </article>
@@ -128,8 +134,8 @@
       <div class="label"><span>10</span> Modèle de site</div>
       <div class="case">
         <h2>Kairos Forge</h2><p class="tech">Next.js · TypeScript</p>
-        <p>Je réutilise une base de cinq pages pour démarrer des sites vitrines, avec une navigation mobile accessible au clavier et un formulaire de démonstration sans envoi.</p><p>Les pages, les textes et le service de contact sont à adapter à chaque activité.</p>
-        <div class="project-links"><a class="text-link" href="https://github.com/Duperopope/kairos-forge-nextjs-template" aria-label="Voir le code · Kairos Forge">Voir le code <svg aria-hidden="true" class="icon" width="20" height="20" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="text-link" href="https://github.com/Duperopope/kairos-forge-nextjs-template/releases/latest" aria-label="Téléchargements · Kairos Forge">Téléchargements <span aria-hidden="true">↗</span></a></div>
+        <p>Pour présenter une petite activité, je repars d’une base de cinq pages plutôt que d’une page vide. Kairos Forge permet de remplacer les textes et les couleurs, puis de vérifier le résultat localement.</p><p>Le premier essai change le titre d’un studio fictif. Il s’adresse aux personnes à l’aise avec Node.js 22 et le terminal. L’hébergement et l’envoi du formulaire restent à configurer.</p>
+        <div class="project-links"><a class="text-link" href="presentation-kairos-forge.html#video" aria-label="Présentation en vidéo · Kairos Forge">Présentation en vidéo</a><a class="text-link" href="https://github.com/Duperopope/kairos-forge-nextjs-template" aria-label="Voir le code · Kairos Forge">Voir le code <svg aria-hidden="true" class="icon" width="20" height="20" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="text-link" href="https://github.com/Duperopope/kairos-forge-nextjs-template/releases/latest" aria-label="Téléchargements · Kairos Forge">Téléchargements <span aria-hidden="true">↗</span></a></div>
       </div>
 
     </article>
