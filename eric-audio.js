@@ -9,8 +9,8 @@ class EricAudio {
         this.chimeTimer = null;
         this.stepTimer = null;
         this.room = 'living';
-        this.enabled = (window.cvStorage || window.localStorage).getItem('ericAudioEnabled') === 'true';
-        this.volume = Number((window.cvStorage || window.localStorage).getItem('ericAudioVolume') || .72);
+        this.enabled = localStorage.getItem('ericAudioEnabled') === 'true';
+        this.volume = Number(localStorage.getItem('ericAudioVolume') || .72);
     }
 
     ensureContext() {
@@ -40,7 +40,7 @@ class EricAudio {
 
     async toggle() {
         this.enabled = !this.enabled;
-        (window.cvStorage || window.localStorage).setItem('ericAudioEnabled', String(this.enabled));
+        localStorage.setItem('ericAudioEnabled', String(this.enabled));
         if (this.enabled) {
             await this.startAmbient();
             this.playRoomMotif(.08);
@@ -52,7 +52,7 @@ class EricAudio {
 
     setVolume(value) {
         this.volume = Math.max(0, Math.min(1, Number(value)));
-        (window.cvStorage || window.localStorage).setItem('ericAudioVolume', String(this.volume));
+        localStorage.setItem('ericAudioVolume', String(this.volume));
         if (this.master && this.context) {
             this.master.gain.setTargetAtTime(.18 * this.volume, this.context.currentTime, .05);
         }
