@@ -135,6 +135,28 @@ form.addEventListener('submit', async event => {
   }
 });
 form.hidden = false;
+function prefillCapRoute() {
+  const match = /^#caproute=([1-9][0-9]{0,5})\.([1-9]|1[0-5])$/.exec(location.hash);
+  if (!match) return;
+  const message = document.getElementById('message');
+  // Preserve all existing text, including browser-restored drafts.
+  if (message.value !== '') return;
+  const services = en
+    ? ['Profile and vehicle dimension configuration', 'Deployment support', 'Business tool integration', 'Driver training']
+    : ['Configuration des profils et gabarits', 'Accompagnement au déploiement', 'Intégration des outils métier', 'Formation conducteurs'];
+  const selected = services.filter((_, index) => Number(match[2]) & (1 << index));
+  message.value = (en
+    ? 'Hello, I would like a quote for CapRoute.\n\nNumber of drivers: '
+    : 'Bonjour, je souhaite un devis pour CapRoute.\n\nNombre de conducteurs : ')
+    + Number(match[1]) + (en ? '\nRequested services\n' : '\nPrestations souhaitées\n')
+    + selected.map(label => '• ' + label).join('\n');
+  document.getElementById('kind').value = 'client';
+  form.scrollIntoView({ block: 'start', behavior: 'instant' });
+  document.getElementById('display_name').focus({ preventScroll: true });
+}
+prefillCapRoute();
+window.addEventListener('hashchange', prefillCapRoute);
+window.addEventListener('pageshow', prefillCapRoute);
 </script>
 </body>
 </html>

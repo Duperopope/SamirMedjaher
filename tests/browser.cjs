@@ -227,6 +227,55 @@ async function home(page, lang) {
         assert.equal(new URL(destination).protocol, 'https:');
       }
     });
+    for (const lang of ['fr', 'en']) {
+      await run('contact CapRoute ' + lang, {}, async (page, test) => {
+        await visit(page, 'contact.html' + (lang === 'en' ? '?lang=en' : '') + '#caproute=25.5');
+        assert.equal(await page.inputValue('#kind'), 'client');
+        const text = await page.inputValue('#message');
+        assert(text.includes('25') && text.includes('CapRoute'));
+        assert(text.includes(lang === 'en' ? 'Profile and vehicle dimension configuration' : 'Configuration des profils et gabarits'));
+        assert(text.includes(lang === 'en' ? 'Business tool integration' : 'Intégration des outils métier'));
+        assert(!text.includes(lang === 'en' ? 'Driver training' : 'Formation conducteurs'));
+        assert.equal(await page.evaluate(() => document.activeElement.id), 'display_name');
+        await page.fill('#message', 'Mon brouillon personnel');
+        await page.selectOption('#kind', 'partner');
+        await page.evaluate(() => { location.hash = 'caproute=999999.15'; });
+        await page.waitForTimeout(80);
+        assert.equal(await page.inputValue('#message'), 'Mon brouillon personnel');
+        assert.equal(await page.inputValue('#kind'), 'partner');
+        assert.deepEqual(test.submissions, []);
+        await layout(page);
+      });
+    }
+    await run('contact CapRoute restored draft', {}, async (page, test) => {
+      await page.addInitScript(() => {
+        new MutationObserver(() => {
+          const field = document.getElementById('message');
+          if (field && field.value === '') field.value = 'Brouillon restauré';
+        }).observe(document, { childList: true, subtree: true });
+      });
+      await visit(page, 'contact.html#caproute=25.5');
+      assert.equal(await page.inputValue('#message'), 'Brouillon restauré');
+      assert.equal(await page.inputValue('#kind'), 'recruiter');
+      assert.deepEqual(test.submissions, []);
+    });
+    await run('contact CapRoute validation', {}, async (page, test) => {
+      for (const hash of ['0.1', '1000000.1', '01.1', '1.0', '1.16', '1.01', '1.-1',
+        '1.1&message=hello', '1.1%0A', '-1.1', '1e2.1', '1.1.1', '1%2E1', '1.1<script>']) {
+        await page.goto('about:blank');
+        await visit(page, 'contact.html#caproute=' + hash);
+        assert.equal(await page.inputValue('#message'), '', hash);
+        assert.equal(await page.inputValue('#kind'), 'recruiter', hash);
+      }
+      for (const hash of ['1.1', '999999.15']) {
+        await page.goto('about:blank');
+        await visit(page, 'contact.html#caproute=' + hash);
+        assert.equal(await page.inputValue('#kind'), 'client');
+        assert((await page.inputValue('#message')).includes(hash.split('.')[0]));
+        assert.equal((await page.inputValue('#message')).split('• ').length - 1, hash.endsWith('.15') ? 4 : 1);
+      }
+      assert.deepEqual(test.submissions, []);
+    });
     await run('contact without JavaScript', { javaScriptEnabled:false }, async page => {
       await visit(page, 'contact.html');
       assert.ok(await page.locator('form').isHidden());
