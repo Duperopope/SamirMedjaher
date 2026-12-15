@@ -1987,8 +1987,8 @@ body.eric-director-cut.eric-visual-mobile .world-camera {
    Samsung Internet can keep a desktop layout viewport on a phone.
    ========================================================== */
 
-html.eric-visual-mobile.eric-game-open,
-body.eric-director-cut.eric-visual-mobile.eric-game-open {
+html.eric-visual-mobile,
+body.eric-director-cut.eric-visual-mobile {
     width: var(--eric-visual-width, 100dvw) !important;
     height: var(--eric-visual-height, 100dvh) !important;
     max-width: var(--eric-visual-width, 100dvw) !important;

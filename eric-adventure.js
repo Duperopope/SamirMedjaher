@@ -4,7 +4,7 @@ class EricAdventure {
         this.game = game;
         this.container = container;
         this.storyStorageKey = window.ERIC_DIRECTOR_CUT ? 'ericDirectorAdventureStep' : 'ericAdventureStep';
-        this.step = Number((window.cvStorage || window.localStorage).getItem(this.storyStorageKey) || 0);
+        this.step = Number(localStorage.getItem(this.storyStorageKey) || 0);
         this.sprite = container.querySelector('#ericAnimatedSprite');
         this.stage = container.querySelector('#ericIllustratedStage');
         this.poseTimer = null;
@@ -717,7 +717,7 @@ class EricAdventure {
     advance() {
         const finalStep = this.storyData().length - 1;
         if (this.step < finalStep) this.step += 1;
-        (window.cvStorage || window.localStorage).setItem(this.storyStorageKey, this.step);
+        localStorage.setItem(this.storyStorageKey, this.step);
         this.game.refreshRoomLocks();
         if (this.step === finalStep) {
             this.game.coins += 100;
@@ -733,7 +733,7 @@ class EricAdventure {
 
     resetStory() {
         this.step = 0;
-        (window.cvStorage || window.localStorage).setItem(this.storyStorageKey, '0');
+        localStorage.setItem(this.storyStorageKey, '0');
         this.game.changeRoom('living');
     }
 

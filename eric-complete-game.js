@@ -559,7 +559,7 @@ class EricCompleteGame {
 
     refreshRoomLocks() {
         const storyKey = window.ERIC_DIRECTOR_CUT ? 'ericDirectorAdventureStep' : 'ericAdventureStep';
-        const storyStep = Number((window.cvStorage || window.localStorage).getItem(storyKey) || 0);
+        const storyStep = Number(localStorage.getItem(storyKey) || 0);
         const unlocked = {
             living: true,
             kitchen: storyStep >= 2,
@@ -1113,7 +1113,7 @@ class EricCompleteGame {
      * Sauvegarde l'état du jeu
      */
     saveGameState() {
-        (window.cvStorage || window.localStorage).setItem('ericGameState', JSON.stringify({
+        localStorage.setItem('ericGameState', JSON.stringify({
             version: 2,
             stats: this.stats,
             inventory: this.inventory,
@@ -1133,7 +1133,7 @@ class EricCompleteGame {
      * Charge l'état du jeu
      */
     loadGameState() {
-        const saved = (window.cvStorage || window.localStorage).getItem('ericGameState');
+        const saved = localStorage.getItem('ericGameState');
         if (saved) {
             try {
                 const state = JSON.parse(saved);
@@ -1169,9 +1169,9 @@ class EricCompleteGame {
         requestAnimationFrame(() => {
             if (this.offlineMinutes) {
                 this.setStatus(`Tu étais absent ${this.offlineMinutes} min. Eric t'attendait.`, '👋');
-            } else if (!(window.cvStorage || window.localStorage).getItem('ericTutorialSeen')) {
+            } else if (!localStorage.getItem('ericTutorialSeen')) {
                 this.setStatus('Occupe-toi d’Eric, gagne de l’XP et utilise tes pièces dans la boutique.', '✨');
-                (window.cvStorage || window.localStorage).setItem('ericTutorialSeen', 'true');
+                localStorage.setItem('ericTutorialSeen', 'true');
             }
         });
     }
@@ -1180,7 +1180,7 @@ class EricCompleteGame {
      * Charge l'inventaire
      */
     loadInventory() {
-        const saved = (window.cvStorage || window.localStorage).getItem('ericInventory');
+        const saved = localStorage.getItem('ericInventory');
         return saved ? JSON.parse(saved) : {};
     }
     
@@ -1188,7 +1188,7 @@ class EricCompleteGame {
      * Charge les pièces
      */
     loadCoins() {
-        return parseInt((window.cvStorage || window.localStorage).getItem('ericCoins')) || 100; // 100 pièces de départ
+        return parseInt(localStorage.getItem('ericCoins')) || 100; // 100 pièces de départ
     }
 }
 
@@ -1204,7 +1204,7 @@ window.ericGame = null;
 function initEricGame() {
     // Do not run game loops, decay stats or touch saves for ordinary CV visitors.
     // The game is a deliberate 23-click secret and initializes only after unlock.
-    const gamingIsActive = document.body.classList.contains('gaming-on') || (window.cvStorage || window.localStorage).getItem('gamingMode') === 'true';
+    const gamingIsActive = document.body.classList.contains('gaming-on') || localStorage.getItem('gamingMode') === 'true';
     if (!gamingIsActive) return;
     const tabEric = document.getElementById('tab-eric');
     if (tabEric && !window.ericGame) {
